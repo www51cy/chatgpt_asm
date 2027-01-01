@@ -1,0 +1,1316 @@
+{
+  "B_2242_true_cause": [
+    [
+      [
+        0,
+        9
+      ],
+      1,
+      2
+    ]
+  ],
+  "B_355_accepted_addresses": [
+    48,
+    56,
+    72,
+    84
+  ],
+  "B_355_correct_cause": [
+    [
+      [
+        0,
+        4
+      ],
+      0,
+      2
+    ],
+    [
+      [
+        0,
+        66
+      ],
+      0,
+      2
+    ]
+  ],
+  "C_G0_trace": [
+    {
+      "actor1_accepted": 0,
+      "child_BORN": 2241,
+      "child_P0": 0,
+      "child_R0": 0,
+      "child_S": 2,
+      "tick": 2241
+    },
+    {
+      "actor1_accepted": 6,
+      "child_BORN": 2241,
+      "child_P0": 1,
+      "child_R0": 0,
+      "child_S": 2,
+      "tick": 2242
+    },
+    {
+      "actor1_accepted": 1,
+      "child_BORN": 2241,
+      "child_P0": 2,
+      "child_R0": 0,
+      "child_S": 2,
+      "tick": 2243
+    },
+    {
+      "actor1_accepted": 1,
+      "child_BORN": 2241,
+      "child_P0": 3,
+      "child_R0": 0,
+      "child_S": 2,
+      "tick": 2244
+    },
+    {
+      "actor1_accepted": 6,
+      "child_BORN": 2241,
+      "child_P0": 4,
+      "child_R0": 0,
+      "child_S": 2,
+      "tick": 2245
+    },
+    {
+      "actor1_accepted": 1,
+      "child_BORN": 2241,
+      "child_P0": 5,
+      "child_R0": 0,
+      "child_S": 2,
+      "tick": 2246
+    },
+    {
+      "actor1_accepted": 6,
+      "child_BORN": 2241,
+      "child_P0": 6,
+      "child_R0": 2,
+      "child_S": 2,
+      "tick": 2247
+    },
+    {
+      "actor1_accepted": 1,
+      "child_BORN": 2241,
+      "child_P0": 7,
+      "child_R0": 2,
+      "child_S": 2,
+      "tick": 2248
+    }
+  ],
+  "C_G1_trace": [
+    {
+      "actor1_accepted": 0,
+      "child_BORN": 0,
+      "child_P0": 0,
+      "child_R0": 0,
+      "child_S": 1,
+      "tick": 2241
+    },
+    {
+      "actor1_accepted": 0,
+      "child_BORN": 0,
+      "child_P0": 0,
+      "child_R0": 0,
+      "child_S": 1,
+      "tick": 2242
+    },
+    {
+      "actor1_accepted": 0,
+      "child_BORN": 0,
+      "child_P0": 0,
+      "child_R0": 0,
+      "child_S": 1,
+      "tick": 2243
+    },
+    {
+      "actor1_accepted": 0,
+      "child_BORN": 0,
+      "child_P0": 0,
+      "child_R0": 0,
+      "child_S": 1,
+      "tick": 2244
+    },
+    {
+      "actor1_accepted": 0,
+      "child_BORN": 2245,
+      "child_P0": 0,
+      "child_R0": 0,
+      "child_S": 2,
+      "tick": 2245
+    },
+    {
+      "actor1_accepted": 6,
+      "child_BORN": 2245,
+      "child_P0": 1,
+      "child_R0": 2,
+      "child_S": 2,
+      "tick": 2246
+    },
+    {
+      "actor1_accepted": 1,
+      "child_BORN": 2245,
+      "child_P0": 2,
+      "child_R0": 2,
+      "child_S": 2,
+      "tick": 2247
+    },
+    {
+      "actor1_accepted": 5,
+      "child_BORN": 2245,
+      "child_P0": 3,
+      "child_R0": 0,
+      "child_S": 2,
+      "tick": 2248
+    }
+  ],
+  "C_SEAL_cause": [
+    [
+      [
+        1,
+        9
+      ],
+      2,
+      0
+    ]
+  ],
+  "C_history_reset_differences": [
+    [
+      0,
+      4,
+      2,
+      0
+    ],
+    [
+      1,
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      101,
+      2245,
+      0
+    ]
+  ],
+  "C_program_same_G0_G1_all_pre_and_after": true,
+  "accepted_causes_exact_footprint_matches": 355,
+  "all_changed_material_rule_window_edges": [
+    {
+      "accepted": true,
+      "kind": "SET0",
+      "new_vs_H": true,
+      "source": [
+        296,
+        0,
+        9,
+        1
+      ],
+      "source_tick": 4449
+    }
+  ],
+  "byte_equal": true,
+  "continuous_links": 280,
+  "counts": {
+    "accepted": 355,
+    "changed": 309,
+    "same": 558
+  },
+  "distinct_read_edges": 21,
+  "distinct_source_fields_with_read": 10,
+  "edges": [
+    {
+      "activation_causes": [
+        [
+          [
+            0,
+            4
+          ],
+          2,
+          1
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          3,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        242,
+        1,
+        9,
+        2
+      ],
+      "source_tick": 355,
+      "successor_tick": 356,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          1
+        ]
+      ],
+      "reader": [
+        0,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        243,
+        1,
+        9,
+        1
+      ],
+      "source_tick": 356,
+      "successor_tick": 357,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            0,
+            4
+          ],
+          2,
+          1
+        ],
+        [
+          [
+            1,
+            9
+          ],
+          1,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        245,
+        1,
+        9,
+        2
+      ],
+      "source_tick": 358,
+      "successor_tick": 359,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            1,
+            9
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          0
+        ]
+      ],
+      "reader": [
+        0,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        259,
+        1,
+        9,
+        0
+      ],
+      "source_tick": 2244,
+      "successor_tick": 2245,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "writes": [
+        [
+          [
+            1,
+            9
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          0
+        ]
+      ],
+      "reader": [
+        0,
+        80,
+        "WRITE"
+      ],
+      "source": [
+        259,
+        1,
+        9,
+        0
+      ],
+      "source_tick": 2244,
+      "successor_tick": 2245,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "writes": [
+        [
+          [
+            1,
+            9
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          0
+        ]
+      ],
+      "reader": [
+        0,
+        88,
+        "SEAL"
+      ],
+      "source": [
+        259,
+        1,
+        9,
+        0
+      ],
+      "source_tick": 2244,
+      "successor_tick": 2245,
+      "target_old_read": false,
+      "writers": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "writes": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            101
+          ],
+          2245
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          0
+        ]
+      ],
+      "reader": [
+        0,
+        52,
+        "WRITE"
+      ],
+      "source": [
+        289,
+        2,
+        9,
+        0
+      ],
+      "source_tick": 4450,
+      "successor_tick": 4451,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            2,
+            9
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          0
+        ]
+      ],
+      "reader": [
+        0,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        289,
+        2,
+        9,
+        0
+      ],
+      "source_tick": 4450,
+      "successor_tick": 4451,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            2,
+            9
+          ],
+          0
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            1,
+            4
+          ],
+          1,
+          2
+        ],
+        [
+          [
+            1,
+            56
+          ],
+          2,
+          1
+        ]
+      ],
+      "reader": [
+        1,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        291,
+        1,
+        56,
+        1
+      ],
+      "source_tick": 4452,
+      "successor_tick": 4453,
+      "target_old_read": true,
+      "writers": [
+        [
+          1,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            1,
+            56
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        52,
+        "WRITE"
+      ],
+      "source": [
+        292,
+        2,
+        9,
+        2
+      ],
+      "source_tick": 4453,
+      "successor_tick": 4454,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            2,
+            9
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        292,
+        2,
+        9,
+        2
+      ],
+      "source_tick": 4453,
+      "successor_tick": 4454,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            2,
+            9
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            0,
+            9
+          ],
+          0,
+          1
+        ],
+        [
+          [
+            0,
+            13
+          ],
+          2,
+          1
+        ]
+      ],
+      "reader": [
+        0,
+        0,
+        "SET0"
+      ],
+      "source": [
+        296,
+        0,
+        9,
+        1
+      ],
+      "source_tick": 4449,
+      "successor_tick": 4450,
+      "target_old_read": false,
+      "writers": [
+        [
+          0,
+          36
+        ]
+      ],
+      "writes": [
+        [
+          [
+            0,
+            2
+          ],
+          17
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            0,
+            4
+          ],
+          1,
+          0
+        ],
+        [
+          [
+            0,
+            9
+          ],
+          0,
+          1
+        ],
+        [
+          [
+            0,
+            20
+          ],
+          0,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        8,
+        "READ"
+      ],
+      "source": [
+        296,
+        0,
+        9,
+        1
+      ],
+      "source_tick": 4449,
+      "successor_tick": 4450,
+      "target_old_read": false,
+      "writers": [
+        [
+          0,
+          36
+        ]
+      ],
+      "writes": [
+        [
+          [
+            0,
+            4
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            0,
+            4
+          ],
+          1,
+          0
+        ],
+        [
+          [
+            0,
+            9
+          ],
+          0,
+          1
+        ],
+        [
+          [
+            0,
+            49
+          ],
+          1,
+          0
+        ],
+        [
+          [
+            0,
+            51
+          ],
+          0,
+          2
+        ],
+        [
+          [
+            0,
+            52
+          ],
+          1,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        40,
+        "READ"
+      ],
+      "source": [
+        296,
+        0,
+        9,
+        1
+      ],
+      "source_tick": 4449,
+      "successor_tick": 4450,
+      "target_old_read": false,
+      "writers": [
+        [
+          0,
+          36
+        ]
+      ],
+      "writes": [
+        [
+          [
+            0,
+            4
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            0,
+            9
+          ],
+          0,
+          1
+        ],
+        [
+          [
+            0,
+            13
+          ],
+          2,
+          1
+        ],
+        [
+          [
+            0,
+            54
+          ],
+          1,
+          0
+        ],
+        [
+          [
+            0,
+            55
+          ],
+          1,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        44,
+        "SET0"
+      ],
+      "source": [
+        296,
+        0,
+        9,
+        1
+      ],
+      "source_tick": 4449,
+      "successor_tick": 4450,
+      "target_old_read": false,
+      "writers": [
+        [
+          0,
+          36
+        ]
+      ],
+      "writes": [
+        [
+          [
+            0,
+            2
+          ],
+          17
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            0,
+            4
+          ],
+          1,
+          0
+        ],
+        [
+          [
+            0,
+            9
+          ],
+          0,
+          1
+        ]
+      ],
+      "reader": [
+        0,
+        72,
+        "READ"
+      ],
+      "source": [
+        296,
+        0,
+        9,
+        1
+      ],
+      "source_tick": 4449,
+      "successor_tick": 4450,
+      "target_old_read": false,
+      "writers": [
+        [
+          0,
+          36
+        ]
+      ],
+      "writes": [
+        [
+          [
+            0,
+            4
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            0,
+            4
+          ],
+          1,
+          0
+        ],
+        [
+          [
+            0,
+            9
+          ],
+          0,
+          1
+        ]
+      ],
+      "reader": [
+        0,
+        80,
+        "READ"
+      ],
+      "source": [
+        296,
+        0,
+        9,
+        1
+      ],
+      "source_tick": 4449,
+      "successor_tick": 4450,
+      "target_old_read": false,
+      "writers": [
+        [
+          0,
+          36
+        ]
+      ],
+      "writes": [
+        [
+          [
+            0,
+            4
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          1
+        ]
+      ],
+      "reader": [
+        0,
+        52,
+        "WRITE"
+      ],
+      "source": [
+        307,
+        2,
+        9,
+        1
+      ],
+      "source_tick": 4500,
+      "successor_tick": 4501,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            2,
+            9
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            2,
+            9
+          ],
+          0,
+          1
+        ]
+      ],
+      "reader": [
+        0,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        307,
+        2,
+        9,
+        1
+      ],
+      "source_tick": 4500,
+      "successor_tick": 4501,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            2,
+            9
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        52,
+        "WRITE"
+      ],
+      "source": [
+        310,
+        2,
+        9,
+        2
+      ],
+      "source_tick": 4503,
+      "successor_tick": 4504,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            2,
+            9
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "activation_causes": [
+        [
+          [
+            2,
+            9
+          ],
+          1,
+          2
+        ]
+      ],
+      "reader": [
+        0,
+        56,
+        "WRITE"
+      ],
+      "source": [
+        310,
+        2,
+        9,
+        2
+      ],
+      "source_tick": 4503,
+      "successor_tick": 4504,
+      "target_old_read": true,
+      "writers": [
+        [
+          0,
+          52
+        ],
+        [
+          0,
+          56
+        ]
+      ],
+      "writes": [
+        [
+          [
+            2,
+            9
+          ],
+          2
+        ]
+      ]
+    }
+  ],
+  "material_changed_all": 48,
+  "native_calls": 0,
+  "new_events_next_pre_not_survive": 7,
+  "new_events_next_pre_survive": 27,
+  "new_events_window_end_censored": [
+    [
+      71,
+      0,
+      38,
+      2
+    ],
+    [
+      79,
+      1,
+      9,
+      0
+    ],
+    [
+      79,
+      0,
+      9,
+      0
+    ],
+    [
+      167,
+      0,
+      38,
+      0
+    ],
+    [
+      175,
+      0,
+      38,
+      0
+    ],
+    [
+      279,
+      2,
+      9,
+      2
+    ],
+    [
+      295,
+      2,
+      9,
+      0
+    ]
+  ],
+  "new_vs_X_H": 41,
+  "non_target_read_edges": 7,
+  "non_target_source_fields": 2,
+  "pins": 9,
+  "published_nested_reader_refs": 32,
+  "published_successor_rows": 15,
+  "reviewed_commit": "b9289dfb18c68232581b37a67d2be2910207a78f",
+  "unique_write_events": {
+    "changed": 154,
+    "same": 224
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "actual_withheld288_after_matches": 3,
+  "counts": {
+    "baseline_matches": 6,
+    "events": 18,
+    "first_offered": 234,
+    "second_accepted": 4,
+    "second_offered": 80
+  },
+  "fingerprints": {
+    "U1H5_PREREGISTRATION.md": "c1fabc017d61d73e278d6ddffd304243c468fc0df617c3e792b65fb6802dc909",
+    "candidate/candidate_rt1.py": "b54e7ff567aeacd0f281b74b724adae04da55f754d85668df8e8f81bf0c0609f",
+    "test_u1h5.py": "c66e470447ea447d2b5efbf02903243e094db7146955d50a3650d4b15e735d42",
+    "u1h5_events.jsonl.gz": "8c001ce92e8fb02fb264059795a1d086630760fed2f8dc8d2c4e6e7211b17766",
+    "u1h5_result.json": "47e26948b80fdd735be902311aa9e7f88ee36f404423708767cec6ebae75477e",
+    "u1h5_runner.py": "3bd737d82050aef9b5cb699acdaf1acea0c3a7228d58fa1deafd48af35a4d4ea"
+  },
+  "new_machine_transitions": 0,
+  "prior_G1_chain": {
+    "candidate_advance_ticks": 1,
+    "child_execution_tick": 2246,
+    "same_child_program_44": true,
+    "same_six_child_instruction_words_and_kinds": true,
+    "seal_tick": 2245
+  },
+  "scope": "archived snapshots; no INPUT AGE GATE replay",
+  "seal257": {
+    "actual_decision": true,
+    "actual_next_old_actor0_word_kind_writes_match": 7,
+    "child_new_relation_changes": [
+      [
+        [
+          1,
+          2
+        ],
+        0,
+        1
+      ]
+    ],
+    "first_pass_already_offered": true,
+    "first_pass_eligible": false,
+    "identical_word_and_writes": true,
+    "new_live_child_accepted": 6,
+    "withheld_decision": false
+  },
+  "second_accepted": [
+    {
+      "actor": 0,
+      "address": 88,
+      "changed_reads": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          0
+        ]
+      ],
+      "consumed_changed": [
+        [
+          [
+            1,
+            9
+          ],
+          2,
+          0
+        ]
+      ],
+      "first_pass_eligible": false,
+      "kind": "SEAL",
+      "new_state_changes": [
+        [
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          101,
+          0,
+          2244
+        ]
+      ],
+      "opening": 257,
+      "same_pre_rel_word_kind_writes": true,
+      "step": 1,
+      "tick": 2244,
+      "writes": [
+        [
+          [
+            1,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            1,
+            101
+          ],
+          2244
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 64,
+      "changed_reads": [
+        [
+          [
+            1,
+            27
+          ],
+          0,
+          2
+        ]
+      ],
+      "consumed_changed": [
+        [
+          [
+            1,
+            27
+          ],
+          0,
+          2
+        ]
+      ],
+      "first_pass_eligible": true,
+      "kind": "READ",
+      "new_state_changes": [],
+      "opening": 288,
+      "same_pre_rel_word_kind_writes": false,
+      "step": 0,
+      "tick": 4450,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 68,
+      "changed_reads": [
+        [
+          [
+            1,
+            27
+          ],
+          0,
+          2
+        ]
+      ],
+      "consumed_changed": [
+        [
+          [
+            1,
+            27
+          ],
+          0,
+          2
+        ]
+      ],
+      "first_pass_eligible": true,
+      "kind": "READ",
+      "new_state_changes": [],
+      "opening": 288,
+      "same_pre_rel_word_kind_writes": false,
+      "step": 0,
+      "tick": 4450,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    },
+    {
+      "actor": 1,
+      "address": 72,
+      "changed_reads": [
+        [
+          [
+            1,
+            27
+          ],
+          0,
+          2
+        ]
+      ],
+      "consumed_changed": [
+        [
+          [
+            1,
+            27
+          ],
+          0,
+          2
+        ]
+      ],
+      "first_pass_eligible": true,
+      "kind": "READ",
+      "new_state_changes": [],
+      "opening": 288,
+      "same_pre_rel_word_kind_writes": false,
+      "step": 0,
+      "tick": 4450,
+      "writes": [
+        [
+          [
+            1,
+            4
+          ],
+          2
+        ]
+      ]
+    }
+  ],
+  "withheld_baseline_digest_differences": [
+    [
+      257,
+      1,
+      192
+    ],
+    [
+      288,
+      0,
+      141
+    ],
+    [
+      288,
+      2,
+      141
+    ]
+  ],
+  "withheld_baseline_rows_accepted_matches": 6
+}

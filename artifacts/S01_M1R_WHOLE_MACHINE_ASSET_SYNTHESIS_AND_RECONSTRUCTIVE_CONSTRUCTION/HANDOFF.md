@@ -1,9 +1,7 @@
 # S01/M1R 整机继承入口
-委方要求单执行者连续科研，不另启窗口或代理。职责按章程区分，复算单独实现但非第三方独立D。输入远端 811c9222fd52b153ced0abf17edc81b61c4b40c7。
+委方要求单执行者连续科研，不另启窗口或代理；职责按章程区分，独立实现复算不是第三方独立D。继承历史综合及全部原件，不推倒重来。
 
-- 真实上游资产：[历史综合](ASSET_SYNTHESIS.md)，[材料代数](material_algebra/RESULT.md)，[开放系统](material_algebra/open_system/RESULT.md)。
-- 当前候选：[普通相对关系整机](material_algebra/open_system/relocatable/relative_kernel.py)；[实际结果与边界](material_algebra/open_system/relocatable/RESULT.md)；[完整原始账本](material_algebra/open_system/relocatable/relocatable_ledger.json.gz)；[独立实现复核程序](material_algebra/open_system/relocatable/check_relocatable_ledger.py)。
-- 从上轮子体38零/2一、8次无效写的事实，推导带材料源的相对地址 A_j(r)=(jN+r) mod SN；通用有限片段首填与旧比较值驱动普通关系形成。固定三槽200 trit，21拍工程，原父释放后两后代新旧加工共同运行；事实/产物控制/关系撤除端点差异5/3 vs 0/0 vs 4/2；第三代待生完整未出生。旧显式算术145/145相位，上一轮完整前像提案相位45/46一致，raw236旧别名有变化；不声称全历史保持。
-- **后继初衷**：禁止人工逐代注入机制冒充自然，不重复小窗/人工功能样例。当前工程已真实提供候选；自然科学下一步为固定同一候选物理，从完整已认证原根和固定真实宽字符原料，以40000寿命和明确预算一次验收输入驱动关系的自然形成、保持、有效生产、后继消费与再形成。须绑定确切原料/开局/候选版本并取得一次性明示授权。未启动自然运行，未签发D凭证，不宣称Stage9/10。事实与反证见RESULT；若自然候选阴性则以原始证据决定基础结构方向，而非自动修补。
-
-- 已零步恢复认证§200输入与原根。直接原92格映射静态已有ALLOC；[精确自然开局提案及边界](material_algebra/open_system/relocatable/NATURAL_NEXT.md)，[原件核验结果](material_algebra/open_system/relocatable/origin_preparation.json)。提出同一完整输入+新候选全零创始体，非原§200整机历史续算；尚未授权/执行。
+- 真实上游资产：[历史综合](ASSET_SYNTHESIS.md)，[材料代数](material_algebra/RESULT.md)，[开放系统](material_algebra/open_system/RESULT.md)，[相对关系多代工程](material_algebra/open_system/relocatable/RESULT.md)。
+- 当前固定候选：[普通相对关系整机](material_algebra/open_system/relocatable/relative_kernel.py)，[自然开局提案](material_algebra/open_system/relocatable/NATURAL_NEXT.md)，[自然实算最终裁决](material_algebra/open_system/relocatable/RESULT_NATURAL.md)，[完整34段原始账本与端点入口](material_algebra/open_system/relocatable/natural_once_01/result.json)，[完整复算](material_algebra/open_system/relocatable/natural_once_01/audit_result.json)，[谱系CSV](material_algebra/open_system/relocatable/natural_once_01/lineage.csv)，[生产传递CSV](material_algebra/open_system/relocatable/natural_once_01/birth_transfer.csv)，[跨代条件算术贡献](material_algebra/open_system/relocatable/natural_once_01/retained_effect.json)。
+- 固定原始开局一次68488/68488、全量复算全过，6次分配5出生、自然至G4，原根40001释放后继续生产，终点3后继完整。28个新码独占首填（含失败待生1），13个G3/G4相对最后有效字段版本保持至出生后有16次真实敏感消费；G3字段37=7保留并经自身读取/多主体产物路径对G4 9个首次填入与6个不同出生字段存在有界条件敏感性，其后G4自身24次相关有效消费。局部数学传播非完整平行轨迹因果，未证机制整体递归积累、Stage9/10。原件e331c7f2bb708274fec72d901091ce325ca4bfe0回读42/42。
+- **后继初衷**：从本轮自然现实际版本链，而非重复人工父体/换窗，研究形成后的有效机制整体身份、保持和复用如何参与下一轮自然生产。优先保存固定候选与终点（SHA256 1de6e8d7a865a743643f72779e07cc2e684d89d718749aabb3627fb73dd11486），下一资源释放预计80903拍末，固定后续环境输入与预算后研究G4→G5及新旧持续共同能力。原一次授权68488已全消耗，当前不重复、不自动再运行、无下一预算。用户单执行者安排不冒称独立D。

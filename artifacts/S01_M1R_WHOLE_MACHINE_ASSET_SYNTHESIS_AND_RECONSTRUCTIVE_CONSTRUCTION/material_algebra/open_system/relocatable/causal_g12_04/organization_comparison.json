@@ -1,0 +1,7469 @@
+{
+  "alternative": {
+    "birth_field19": {
+      "field19": 41,
+      "last_field19": {
+        "accepted": [
+          {
+            "actor": [
+              2,
+              7
+            ],
+            "raw": [
+              186,
+              145,
+              122,
+              214,
+              19
+            ],
+            "reads": [
+              [
+                25,
+                41
+              ],
+              [
+                94,
+                87
+              ]
+            ],
+            "window": 0
+          }
+        ],
+        "after": 41,
+        "before": 1,
+        "tick": 202986
+      },
+      "tick": 203054
+    },
+    "birth_loop_consumption_examples": [],
+    "birth_return_types": {},
+    "births": [
+      {
+        "cycle": 3,
+        "final_fields": [],
+        "generation": 12,
+        "handle": [
+          0,
+          6
+        ],
+        "parent": [
+          2,
+          7
+        ],
+        "tick": 203054
+      }
+    ],
+    "boundary": "Each of three effective writes has one actual writer identity; second/third share actual exact previous write version and all accepted proposals read altered address, agree on propagated changed output, and do not directly use changed address as own operation word. Other reads and actual operations fixed. A\u2192B\u2192A role recurrence is not full causal trajectory, unique functional identity, or proof of recursive accumulation.",
+    "cycles": {
+      "3": {
+        "birth_final_return_fields": 0,
+        "births_with_return_path": 0,
+        "cross_actor_sensitive_edges": 15350,
+        "pending_return_paths": 12,
+        "pending_return_target_changes": 12,
+        "return_paths": 6207,
+        "return_target_changes": 4941,
+        "single_actor_effective_targets": 19933
+      }
+    },
+    "examples": {
+      "3:return_path": [
+        {
+          "alternative": 0,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  78,
+                  79,
+                  48,
+                  188,
+                  0
+                ],
+                "reads": [
+                  [
+                    79,
+                    6
+                  ],
+                  [
+                    68,
+                    20
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  79,
+                  48,
+                  68,
+                  0
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 6,
+            "alternative": 0,
+            "mode": "legacy",
+            "read_address": 79,
+            "target": [
+              0,
+              6,
+              0
+            ],
+            "tick": 202823
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  150,
+                  60,
+                  233,
+                  200,
+                  79
+                ],
+                "reads": [
+                  [
+                    60,
+                    207
+                  ],
+                  [
+                    80,
+                    201
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  0,
+                  60,
+                  113,
+                  80,
+                  79
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 6,
+            "alternative": 100,
+            "mode": "legacy",
+            "read_address": 80,
+            "target": [
+              1,
+              6,
+              39
+            ],
+            "tick": 202816
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  237,
+                  11,
+                  2,
+                  20,
+                  0
+                ],
+                "reads": [
+                  [
+                    91,
+                    18
+                  ],
+                  [
+                    82,
+                    60
+                  ],
+                  [
+                    100,
+                    0
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 201,
+            "alternative": 107,
+            "mode": "relative",
+            "target": [
+              2,
+              7,
+              0
+            ],
+            "tick": 202815
+          }
+        },
+        {
+          "alternative": 100,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  199,
+                  175,
+                  75,
+                  157
+                ],
+                "reads": [
+                  [
+                    79,
+                    6
+                  ],
+                  [
+                    75,
+                    178
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  79,
+                  55,
+                  75,
+                  37
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 6,
+            "alternative": 100,
+            "mode": "legacy",
+            "read_address": 79,
+            "target": [
+              0,
+              6,
+              37
+            ],
+            "tick": 202849
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  150,
+                  60,
+                  233,
+                  200,
+                  79
+                ],
+                "reads": [
+                  [
+                    60,
+                    207
+                  ],
+                  [
+                    80,
+                    201
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  0,
+                  60,
+                  113,
+                  80,
+                  79
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 6,
+            "alternative": 100,
+            "mode": "legacy",
+            "read_address": 80,
+            "target": [
+              1,
+              6,
+              39
+            ],
+            "tick": 202816
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  237,
+                  11,
+                  2,
+                  20,
+                  0
+                ],
+                "reads": [
+                  [
+                    91,
+                    18
+                  ],
+                  [
+                    82,
+                    60
+                  ],
+                  [
+                    100,
+                    0
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 201,
+            "alternative": 107,
+            "mode": "relative",
+            "target": [
+              2,
+              7,
+              0
+            ],
+            "tick": 202815
+          }
+        },
+        {
+          "alternative": 30,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  32,
+                  162,
+                  114,
+                  181,
+                  29
+                ],
+                "reads": [
+                  [
+                    42,
+                    2
+                  ],
+                  [
+                    114,
+                    7
+                  ],
+                  [
+                    61,
+                    37
+                  ]
+                ],
+                "window": 15,
+                "word": [
+                  2,
+                  42,
+                  114,
+                  61,
+                  29
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 32,
+            "alternative": 30,
+            "mode": "legacy",
+            "read_address": 42,
+            "target": [
+              0,
+              6,
+              29
+            ],
+            "tick": 202870
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  132,
+                  107,
+                  97,
+                  178,
+                  42
+                ],
+                "reads": [
+                  [
+                    107,
+                    2
+                  ],
+                  [
+                    58,
+                    7
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  107,
+                  97,
+                  58,
+                  42
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 2,
+            "alternative": 0,
+            "mode": "legacy",
+            "read_address": 107,
+            "target": [
+              1,
+              6,
+              2
+            ],
+            "tick": 202824
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  66,
+                  233,
+                  210,
+                  135,
+                  107
+                ],
+                "reads": [
+                  [
+                    113,
+                    50
+                  ],
+                  [
+                    15,
+                    8
+                  ]
+                ],
+                "window": 0
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 2,
+            "alternative": 175,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              27
+            ],
+            "tick": 202794
+          }
+        },
+        {
+          "alternative": 1,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  38,
+                  79,
+                  21,
+                  150,
+                  182
+                ],
+                "reads": [
+                  [
+                    79,
+                    6
+                  ],
+                  [
+                    21,
+                    3
+                  ],
+                  [
+                    30,
+                    4
+                  ]
+                ],
+                "window": 15,
+                "word": [
+                  2,
+                  79,
+                  21,
+                  30,
+                  62
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 3,
+            "alternative": 1,
+            "mode": "legacy",
+            "read_address": 79,
+            "target": [
+              1,
+              6,
+              22
+            ],
+            "tick": 202880
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  150,
+                  60,
+                  233,
+                  200,
+                  79
+                ],
+                "reads": [
+                  [
+                    60,
+                    207
+                  ],
+                  [
+                    80,
+                    201
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  0,
+                  60,
+                  113,
+                  80,
+                  79
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 6,
+            "alternative": 100,
+            "mode": "legacy",
+            "read_address": 80,
+            "target": [
+              1,
+              6,
+              39
+            ],
+            "tick": 202816
+          },
+          "pending": false,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  237,
+                  11,
+                  2,
+                  20,
+                  0
+                ],
+                "reads": [
+                  [
+                    91,
+                    18
+                  ],
+                  [
+                    82,
+                    60
+                  ],
+                  [
+                    100,
+                    0
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 201,
+            "alternative": 107,
+            "mode": "relative",
+            "target": [
+              2,
+              7,
+              0
+            ],
+            "tick": 202815
+          }
+        },
+        {
+          "alternative": 105,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  43,
+                  42,
+                  11,
+                  50,
+                  7
+                ],
+                "reads": [
+                  [
+                    42,
+                    2
+                  ],
+                  [
+                    11,
+                    105
+                  ],
+                  [
+                    50,
+                    0
+                  ]
+                ],
+                "window": 30,
+                "word": [
+                  1,
+                  42,
+                  11,
+                  50,
+                  7
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 107,
+            "alternative": 105,
+            "mode": "legacy",
+            "read_address": 42,
+            "target": [
+              0,
+              6,
+              7
+            ],
+            "tick": 202910
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  132,
+                  107,
+                  97,
+                  178,
+                  42
+                ],
+                "reads": [
+                  [
+                    107,
+                    2
+                  ],
+                  [
+                    58,
+                    7
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  107,
+                  97,
+                  58,
+                  42
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 2,
+            "alternative": 0,
+            "mode": "legacy",
+            "read_address": 107,
+            "target": [
+              1,
+              6,
+              2
+            ],
+            "tick": 202824
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  66,
+                  233,
+                  210,
+                  135,
+                  107
+                ],
+                "reads": [
+                  [
+                    113,
+                    50
+                  ],
+                  [
+                    15,
+                    8
+                  ]
+                ],
+                "window": 0
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 2,
+            "alternative": 175,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              27
+            ],
+            "tick": 202794
+          }
+        },
+        {
+          "alternative": 1,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 1,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  1,
+                  111,
+                  30,
+                  105,
+                  116
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 13,
+            "mode": "legacy",
+            "read_address": 111,
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          },
+          "pending": false,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  1,
+                  6
+                ],
+                "raw": [
+                  26,
+                  60,
+                  174,
+                  103,
+                  111
+                ],
+                "reads": [
+                  [
+                    60,
+                    26
+                  ],
+                  [
+                    54,
+                    91
+                  ],
+                  [
+                    103,
+                    101
+                  ]
+                ],
+                "window": 20
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 36,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              31
+            ],
+            "tick": 202881
+          }
+        },
+        {
+          "alternative": 1,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  162,
+                  165,
+                  70,
+                  192,
+                  2
+                ],
+                "reads": [
+                  [
+                    45,
+                    4
+                  ],
+                  [
+                    72,
+                    2
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  45,
+                  70,
+                  72,
+                  2
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 0,
+            "alternative": 1,
+            "mode": "legacy",
+            "read_address": 45,
+            "target": [
+              0,
+              6,
+              2
+            ],
+            "tick": 202913
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          }
+        },
+        {
+          "alternative": 3,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  162,
+                  165,
+                  70,
+                  192,
+                  2
+                ],
+                "reads": [
+                  [
+                    45,
+                    4
+                  ],
+                  [
+                    72,
+                    0
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  45,
+                  70,
+                  72,
+                  2
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 45,
+            "target": [
+              0,
+              6,
+              2
+            ],
+            "tick": 202914
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          }
+        }
+      ]
+    },
+    "native_calls": 0,
+    "pending_return_path_disposition": [
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                72,
+                139,
+                237,
+                71,
+                0
+              ],
+              "reads": [
+                [
+                  19,
+                  1
+                ],
+                [
+                  71,
+                  225
+                ]
+              ],
+              "window": 10
+            }
+          ],
+          "before": 6,
+          "tick": 202824,
+          "value": 1
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                218,
+                130,
+                184,
+                116,
+                0
+              ],
+              "reads": [
+                [
+                  10,
+                  4
+                ],
+                [
+                  64,
+                  1
+                ],
+                [
+                  116,
+                  9
+                ]
+              ],
+              "window": 10
+            }
+          ],
+          "before": 1,
+          "tick": 202825,
+          "value": 3
+        },
+        "loop": {
+          "alternative": 0,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  78,
+                  79,
+                  48,
+                  188,
+                  0
+                ],
+                "reads": [
+                  [
+                    79,
+                    6
+                  ],
+                  [
+                    68,
+                    20
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  79,
+                  48,
+                  68,
+                  0
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 6,
+            "alternative": 0,
+            "mode": "legacy",
+            "read_address": 79,
+            "target": [
+              0,
+              6,
+              0
+            ],
+            "tick": 202823
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  150,
+                  60,
+                  233,
+                  200,
+                  79
+                ],
+                "reads": [
+                  [
+                    60,
+                    207
+                  ],
+                  [
+                    80,
+                    201
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  0,
+                  60,
+                  113,
+                  80,
+                  79
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 6,
+            "alternative": 100,
+            "mode": "legacy",
+            "read_address": 80,
+            "target": [
+              1,
+              6,
+              39
+            ],
+            "tick": 202816
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  237,
+                  11,
+                  2,
+                  20,
+                  0
+                ],
+                "reads": [
+                  [
+                    91,
+                    18
+                  ],
+                  [
+                    82,
+                    60
+                  ],
+                  [
+                    100,
+                    0
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 201,
+            "alternative": 107,
+            "mode": "relative",
+            "target": [
+              2,
+              7,
+              0
+            ],
+            "tick": 202815
+          }
+        },
+        "target": [
+          0,
+          6,
+          0
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                18,
+                149,
+                211,
+                199,
+                37
+              ],
+              "reads": [
+                [
+                  29,
+                  5
+                ],
+                [
+                  79,
+                  6
+                ]
+              ],
+              "window": 10
+            }
+          ],
+          "before": 6,
+          "tick": 202850,
+          "value": 5
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                38,
+                37,
+                146,
+                16,
+                157
+              ],
+              "reads": [
+                [
+                  37,
+                  5
+                ],
+                [
+                  26,
+                  237
+                ],
+                [
+                  16,
+                  3
+                ]
+              ],
+              "window": 15
+            }
+          ],
+          "before": 5,
+          "tick": 202882,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 100,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  199,
+                  175,
+                  75,
+                  157
+                ],
+                "reads": [
+                  [
+                    79,
+                    6
+                  ],
+                  [
+                    75,
+                    178
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  79,
+                  55,
+                  75,
+                  37
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 6,
+            "alternative": 100,
+            "mode": "legacy",
+            "read_address": 79,
+            "target": [
+              0,
+              6,
+              37
+            ],
+            "tick": 202849
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  150,
+                  60,
+                  233,
+                  200,
+                  79
+                ],
+                "reads": [
+                  [
+                    60,
+                    207
+                  ],
+                  [
+                    80,
+                    201
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  0,
+                  60,
+                  113,
+                  80,
+                  79
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 6,
+            "alternative": 100,
+            "mode": "legacy",
+            "read_address": 80,
+            "target": [
+              1,
+              6,
+              39
+            ],
+            "tick": 202816
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  237,
+                  11,
+                  2,
+                  20,
+                  0
+                ],
+                "reads": [
+                  [
+                    91,
+                    18
+                  ],
+                  [
+                    82,
+                    60
+                  ],
+                  [
+                    100,
+                    0
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 201,
+            "alternative": 107,
+            "mode": "relative",
+            "target": [
+              2,
+              7,
+              0
+            ],
+            "tick": 202815
+          }
+        },
+        "target": [
+          0,
+          6,
+          37
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                198,
+                235,
+                142,
+                37,
+                29
+              ],
+              "reads": [
+                [
+                  115,
+                  0
+                ],
+                [
+                  37,
+                  2
+                ]
+              ],
+              "window": 25
+            }
+          ],
+          "before": 32,
+          "tick": 202911,
+          "value": 0
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                68,
+                161,
+                228,
+                168,
+                149
+              ],
+              "reads": [
+                [
+                  41,
+                  178
+                ],
+                [
+                  108,
+                  0
+                ],
+                [
+                  48,
+                  27
+                ]
+              ],
+              "window": 30
+            }
+          ],
+          "before": 0,
+          "tick": 202952,
+          "value": 16
+        },
+        "loop": {
+          "alternative": 30,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  32,
+                  162,
+                  114,
+                  181,
+                  29
+                ],
+                "reads": [
+                  [
+                    42,
+                    2
+                  ],
+                  [
+                    114,
+                    7
+                  ],
+                  [
+                    61,
+                    37
+                  ]
+                ],
+                "window": 15,
+                "word": [
+                  2,
+                  42,
+                  114,
+                  61,
+                  29
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 32,
+            "alternative": 30,
+            "mode": "legacy",
+            "read_address": 42,
+            "target": [
+              0,
+              6,
+              29
+            ],
+            "tick": 202870
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  132,
+                  107,
+                  97,
+                  178,
+                  42
+                ],
+                "reads": [
+                  [
+                    107,
+                    2
+                  ],
+                  [
+                    58,
+                    7
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  107,
+                  97,
+                  58,
+                  42
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 2,
+            "alternative": 0,
+            "mode": "legacy",
+            "read_address": 107,
+            "target": [
+              1,
+              6,
+              2
+            ],
+            "tick": 202824
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  66,
+                  233,
+                  210,
+                  135,
+                  107
+                ],
+                "reads": [
+                  [
+                    113,
+                    50
+                  ],
+                  [
+                    15,
+                    8
+                  ]
+                ],
+                "window": 0
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 2,
+            "alternative": 175,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              27
+            ],
+            "tick": 202794
+          }
+        },
+        "target": [
+          0,
+          6,
+          29
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                152,
+                52,
+                11,
+                50,
+                7
+              ],
+              "reads": [
+                [
+                  52,
+                  189
+                ],
+                [
+                  11,
+                  105
+                ],
+                [
+                  50,
+                  0
+                ]
+              ],
+              "window": 30
+            }
+          ],
+          "before": 107,
+          "tick": 202911,
+          "value": 84
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                133,
+                209,
+                170,
+                46,
+                7
+              ],
+              "reads": [
+                [
+                  89,
+                  213
+                ],
+                [
+                  50,
+                  0
+                ],
+                [
+                  46,
+                  70
+                ]
+              ],
+              "window": 30
+            }
+          ],
+          "before": 215,
+          "tick": 202923,
+          "value": 3
+        },
+        "loop": {
+          "alternative": 105,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  43,
+                  42,
+                  11,
+                  50,
+                  7
+                ],
+                "reads": [
+                  [
+                    42,
+                    2
+                  ],
+                  [
+                    11,
+                    105
+                  ],
+                  [
+                    50,
+                    0
+                  ]
+                ],
+                "window": 30,
+                "word": [
+                  1,
+                  42,
+                  11,
+                  50,
+                  7
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 107,
+            "alternative": 105,
+            "mode": "legacy",
+            "read_address": 42,
+            "target": [
+              0,
+              6,
+              7
+            ],
+            "tick": 202910
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  132,
+                  107,
+                  97,
+                  178,
+                  42
+                ],
+                "reads": [
+                  [
+                    107,
+                    2
+                  ],
+                  [
+                    58,
+                    7
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  107,
+                  97,
+                  58,
+                  42
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 2,
+            "alternative": 0,
+            "mode": "legacy",
+            "read_address": 107,
+            "target": [
+              1,
+              6,
+              2
+            ],
+            "tick": 202824
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  66,
+                  233,
+                  210,
+                  135,
+                  107
+                ],
+                "reads": [
+                  [
+                    113,
+                    50
+                  ],
+                  [
+                    15,
+                    8
+                  ]
+                ],
+                "window": 0
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 2,
+            "alternative": 175,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              27
+            ],
+            "tick": 202794
+          }
+        },
+        "target": [
+          0,
+          6,
+          7
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                162,
+                165,
+                70,
+                192,
+                2
+              ],
+              "reads": [
+                [
+                  45,
+                  4
+                ],
+                [
+                  72,
+                  0
+                ]
+              ],
+              "window": 0
+            }
+          ],
+          "before": 0,
+          "tick": 202914,
+          "value": 4
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                38,
+                193,
+                27,
+                25,
+                2
+              ],
+              "reads": [
+                [
+                  73,
+                  127
+                ],
+                [
+                  27,
+                  2
+                ],
+                [
+                  25,
+                  41
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 5,
+          "tick": 202973,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 1,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  162,
+                  165,
+                  70,
+                  192,
+                  2
+                ],
+                "reads": [
+                  [
+                    45,
+                    4
+                  ],
+                  [
+                    72,
+                    2
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  45,
+                  70,
+                  72,
+                  2
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 0,
+            "alternative": 1,
+            "mode": "legacy",
+            "read_address": 45,
+            "target": [
+              0,
+              6,
+              2
+            ],
+            "tick": 202913
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          }
+        },
+        "target": [
+          0,
+          6,
+          2
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                162,
+                165,
+                70,
+                192,
+                2
+              ],
+              "reads": [
+                [
+                  45,
+                  4
+                ],
+                [
+                  72,
+                  4
+                ]
+              ],
+              "window": 0
+            }
+          ],
+          "before": 4,
+          "tick": 202915,
+          "value": 0
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                38,
+                193,
+                27,
+                25,
+                2
+              ],
+              "reads": [
+                [
+                  73,
+                  127
+                ],
+                [
+                  27,
+                  2
+                ],
+                [
+                  25,
+                  41
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 5,
+          "tick": 202973,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 3,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  162,
+                  165,
+                  70,
+                  192,
+                  2
+                ],
+                "reads": [
+                  [
+                    45,
+                    4
+                  ],
+                  [
+                    72,
+                    0
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  45,
+                  70,
+                  72,
+                  2
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 45,
+            "target": [
+              0,
+              6,
+              2
+            ],
+            "tick": 202914
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          }
+        },
+        "target": [
+          0,
+          6,
+          2
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                162,
+                165,
+                70,
+                192,
+                2
+              ],
+              "reads": [
+                [
+                  45,
+                  4
+                ],
+                [
+                  72,
+                  10
+                ]
+              ],
+              "window": 0
+            }
+          ],
+          "before": 0,
+          "tick": 202916,
+          "value": 4
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                38,
+                193,
+                27,
+                25,
+                2
+              ],
+              "reads": [
+                [
+                  73,
+                  127
+                ],
+                [
+                  27,
+                  2
+                ],
+                [
+                  25,
+                  41
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 5,
+          "tick": 202973,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 3,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  162,
+                  165,
+                  70,
+                  192,
+                  2
+                ],
+                "reads": [
+                  [
+                    45,
+                    4
+                  ],
+                  [
+                    72,
+                    4
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  45,
+                  70,
+                  72,
+                  2
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 0,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 45,
+            "target": [
+              0,
+              6,
+              2
+            ],
+            "tick": 202915
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          }
+        },
+        "target": [
+          0,
+          6,
+          2
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                162,
+                165,
+                70,
+                0,
+                2
+              ],
+              "reads": [
+                [
+                  45,
+                  4
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "window": 0
+            }
+          ],
+          "before": 4,
+          "tick": 202944,
+          "value": 1
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                38,
+                193,
+                27,
+                25,
+                2
+              ],
+              "reads": [
+                [
+                  73,
+                  127
+                ],
+                [
+                  27,
+                  2
+                ],
+                [
+                  25,
+                  41
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 5,
+          "tick": 202973,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 3,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  162,
+                  165,
+                  70,
+                  192,
+                  2
+                ],
+                "reads": [
+                  [
+                    45,
+                    4
+                  ],
+                  [
+                    72,
+                    10
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  45,
+                  70,
+                  72,
+                  2
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 45,
+            "target": [
+              0,
+              6,
+              2
+            ],
+            "tick": 202916
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          }
+        },
+        "target": [
+          0,
+          6,
+          2
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                7,
+                63,
+                48,
+                211,
+                11
+              ],
+              "reads": [
+                [
+                  63,
+                  221
+                ],
+                [
+                  48,
+                  222
+                ],
+                [
+                  91,
+                  63
+                ]
+              ],
+              "window": 10
+            }
+          ],
+          "before": 1,
+          "tick": 203029,
+          "value": 2
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                7,
+                63,
+                48,
+                211,
+                11
+              ],
+              "reads": [
+                [
+                  63,
+                  221
+                ],
+                [
+                  48,
+                  222
+                ],
+                [
+                  91,
+                  63
+                ]
+              ],
+              "window": 10
+            }
+          ],
+          "before": 1,
+          "tick": 203029,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 45,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  0,
+                  104,
+                  55,
+                  199,
+                  11
+                ],
+                "reads": [
+                  [
+                    104,
+                    145
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 30,
+                "word": [
+                  0,
+                  104,
+                  55,
+                  79,
+                  11
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 1,
+            "alternative": 45,
+            "mode": "legacy",
+            "read_address": 79,
+            "target": [
+              0,
+              6,
+              11
+            ],
+            "tick": 202926
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  150,
+                  60,
+                  233,
+                  200,
+                  79
+                ],
+                "reads": [
+                  [
+                    60,
+                    207
+                  ],
+                  [
+                    80,
+                    201
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  0,
+                  60,
+                  113,
+                  80,
+                  79
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 6,
+            "alternative": 100,
+            "mode": "legacy",
+            "read_address": 80,
+            "target": [
+              1,
+              6,
+              39
+            ],
+            "tick": 202816
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  237,
+                  11,
+                  2,
+                  20,
+                  0
+                ],
+                "reads": [
+                  [
+                    91,
+                    18
+                  ],
+                  [
+                    82,
+                    60
+                  ],
+                  [
+                    100,
+                    0
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 201,
+            "alternative": 107,
+            "mode": "relative",
+            "target": [
+              2,
+              7,
+              0
+            ],
+            "tick": 202815
+          }
+        },
+        "target": [
+          0,
+          6,
+          11
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                174,
+                175,
+                70,
+                0,
+                2
+              ],
+              "reads": [
+                [
+                  55,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "window": 0
+            }
+          ],
+          "before": 1,
+          "tick": 202961,
+          "value": 0
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                38,
+                193,
+                27,
+                25,
+                2
+              ],
+              "reads": [
+                [
+                  73,
+                  127
+                ],
+                [
+                  27,
+                  2
+                ],
+                [
+                  25,
+                  41
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 5,
+          "tick": 202973,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 0,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  162,
+                  165,
+                  70,
+                  0,
+                  2
+                ],
+                "reads": [
+                  [
+                    45,
+                    4
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  45,
+                  70,
+                  0,
+                  2
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 1,
+            "alternative": 0,
+            "mode": "legacy",
+            "read_address": 45,
+            "target": [
+              0,
+              6,
+              2
+            ],
+            "tick": 202944
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          }
+        },
+        "target": [
+          0,
+          6,
+          2
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                38,
+                193,
+                27,
+                25,
+                2
+              ],
+              "reads": [
+                [
+                  73,
+                  127
+                ],
+                [
+                  27,
+                  2
+                ],
+                [
+                  25,
+                  41
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 5,
+          "tick": 202973,
+          "value": 2
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                38,
+                193,
+                27,
+                25,
+                2
+              ],
+              "reads": [
+                [
+                  73,
+                  127
+                ],
+                [
+                  27,
+                  2
+                ],
+                [
+                  25,
+                  41
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 5,
+          "tick": 202973,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 4,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  25,
+                  165,
+                  192,
+                  15,
+                  2
+                ],
+                "reads": [
+                  [
+                    45,
+                    4
+                  ],
+                  [
+                    72,
+                    137
+                  ],
+                  [
+                    15,
+                    8
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  1,
+                  45,
+                  72,
+                  15,
+                  2
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 5,
+            "alternative": 4,
+            "mode": "legacy",
+            "read_address": 45,
+            "target": [
+              0,
+              6,
+              2
+            ],
+            "tick": 202972
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  12,
+                  236,
+                  217,
+                  79,
+                  45
+                ],
+                "reads": [
+                  [
+                    116,
+                    40
+                  ],
+                  [
+                    79,
+                    6
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  116,
+                  97,
+                  79,
+                  45
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 3,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              5
+            ],
+            "tick": 202912
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  187,
+                  231,
+                  30,
+                  105,
+                  116
+                ],
+                "reads": [
+                  [
+                    111,
+                    36
+                  ],
+                  [
+                    30,
+                    4
+                  ],
+                  [
+                    105,
+                    187
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 9,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202900
+          }
+        },
+        "target": [
+          0,
+          6,
+          2
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                176,
+                195,
+                173,
+                134,
+                27
+              ],
+              "reads": [
+                [
+                  75,
+                  152
+                ],
+                [
+                  53,
+                  73
+                ],
+                [
+                  14,
+                  183
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 10,
+          "tick": 202981,
+          "value": 79
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                176,
+                195,
+                173,
+                134,
+                27
+              ],
+              "reads": [
+                [
+                  75,
+                  152
+                ],
+                [
+                  53,
+                  73
+                ],
+                [
+                  14,
+                  183
+                ]
+              ],
+              "window": 35
+            }
+          ],
+          "before": 10,
+          "tick": 202981,
+          "value": 79
+        },
+        "loop": {
+          "alternative": 12,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  176,
+                  215,
+                  90,
+                  29,
+                  27
+                ],
+                "reads": [
+                  [
+                    95,
+                    187
+                  ],
+                  [
+                    90,
+                    33
+                  ],
+                  [
+                    29,
+                    16
+                  ]
+                ],
+                "window": 35,
+                "word": [
+                  2,
+                  95,
+                  90,
+                  29,
+                  27
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 10,
+            "alternative": 12,
+            "mode": "legacy",
+            "read_address": 95,
+            "target": [
+              0,
+              6,
+              27
+            ],
+            "tick": 202980
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  79,
+                  94,
+                  65,
+                  209,
+                  215
+                ],
+                "reads": [
+                  [
+                    94,
+                    87
+                  ],
+                  [
+                    65,
+                    100
+                  ],
+                  [
+                    89,
+                    213
+                  ]
+                ],
+                "window": 20,
+                "word": [
+                  1,
+                  94,
+                  65,
+                  89,
+                  95
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 187,
+            "alternative": 77,
+            "mode": "legacy",
+            "read_address": 94,
+            "target": [
+              2,
+              7,
+              15
+            ],
+            "tick": 202903
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  79,
+                  126,
+                  89,
+                  101,
+                  214
+                ],
+                "reads": [
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    89,
+                    213
+                  ],
+                  [
+                    101,
+                    126
+                  ]
+                ],
+                "window": 20
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 87,
+            "alternative": 190,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              14
+            ],
+            "tick": 202881
+          }
+        },
+        "target": [
+          0,
+          6,
+          27
+        ]
+      }
+    ],
+    "return_path_types": {
+      "3": {
+        "legacy/legacy/legacy": 5592,
+        "legacy/legacy/relative": 78,
+        "legacy/relative/legacy": 223,
+        "legacy/relative/relative": 1,
+        "relative/legacy/legacy": 305,
+        "relative/legacy/relative": 8
+      }
+    },
+    "status": "EXACT_VERSION_CONDITIONAL_RETURN_PATHS"
+  },
+  "boundary": "Both arms initialize all cut material as opaque cut values, including externally edited field, never count cut value as native root; only actual postcut effective writes can root paths. Conditional A-B-A paths and own consumption, not additional trajectory interventions or proof of identical functions.",
+  "common_birth_return_forms": [],
+  "factual": {
+    "birth_field19": {
+      "field19": 36,
+      "last_field19": {
+        "accepted": [
+          {
+            "actor": [
+              2,
+              7
+            ],
+            "raw": [
+              194,
+              229,
+              242,
+              38,
+              139
+            ],
+            "reads": [
+              [
+                109,
+                28
+              ],
+              [
+                2,
+                143
+              ],
+              [
+                38,
+                151
+              ]
+            ],
+            "window": 5
+          }
+        ],
+        "after": 36,
+        "before": 1,
+        "tick": 202836
+      },
+      "tick": 203034
+    },
+    "birth_loop_consumption_examples": [],
+    "birth_return_types": {
+      "3": {
+        "legacy/legacy/legacy": 6
+      }
+    },
+    "births": [
+      {
+        "cycle": 3,
+        "final_fields": [
+          {
+            "field": 1,
+            "loops": [
+              {
+                "alternative": 9,
+                "firstfill": false,
+                "last": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        30,
+                        230,
+                        1,
+                        35,
+                        1
+                      ],
+                      "reads": [
+                        [
+                          110,
+                          15
+                        ],
+                        [
+                          35,
+                          40
+                        ]
+                      ],
+                      "window": 5,
+                      "word": [
+                        0,
+                        110,
+                        1,
+                        35,
+                        1
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 15,
+                  "alternative": 9,
+                  "mode": "legacy",
+                  "read_address": 110,
+                  "target": [
+                    0,
+                    6,
+                    1
+                  ],
+                  "tick": 202999
+                },
+                "middle": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        139,
+                        60,
+                        110,
+                        223,
+                        110
+                      ],
+                      "reads": [
+                        [
+                          60,
+                          239
+                        ],
+                        [
+                          110,
+                          6
+                        ],
+                        [
+                          103,
+                          23
+                        ]
+                      ],
+                      "window": 0,
+                      "word": [
+                        1,
+                        60,
+                        110,
+                        103,
+                        110
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    1,
+                    6
+                  ],
+                  "actual": 15,
+                  "alternative": 49,
+                  "mode": "legacy",
+                  "read_address": 103,
+                  "target": [
+                    2,
+                    7,
+                    30
+                  ],
+                  "tick": 202986
+                },
+                "pending": true,
+                "root": {
+                  "accepted": [
+                    {
+                      "actor": [
+                        2,
+                        7
+                      ],
+                      "raw": [
+                        146,
+                        221,
+                        0,
+                        184,
+                        223
+                      ],
+                      "reads": [
+                        [
+                          101,
+                          239
+                        ],
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          64,
+                          24
+                        ]
+                      ],
+                      "window": 0
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 23,
+                  "alternative": 98,
+                  "mode": "legacy",
+                  "target": [
+                    2,
+                    7,
+                    23
+                  ],
+                  "tick": 202984
+                }
+              }
+            ]
+          },
+          {
+            "field": 7,
+            "loops": [
+              {
+                "alternative": 2,
+                "firstfill": false,
+                "last": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        115,
+                        210,
+                        74,
+                        65,
+                        7
+                      ],
+                      "reads": [
+                        [
+                          90,
+                          4
+                        ],
+                        [
+                          74,
+                          147
+                        ],
+                        [
+                          65,
+                          3
+                        ]
+                      ],
+                      "window": 5,
+                      "word": [
+                        1,
+                        90,
+                        74,
+                        65,
+                        7
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 1,
+                  "alternative": 2,
+                  "mode": "legacy",
+                  "read_address": 90,
+                  "target": [
+                    0,
+                    6,
+                    7
+                  ],
+                  "tick": 202997
+                },
+                "middle": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        174,
+                        50,
+                        227,
+                        79,
+                        90
+                      ],
+                      "reads": [
+                        [
+                          50,
+                          4
+                        ],
+                        [
+                          79,
+                          56
+                        ]
+                      ],
+                      "window": 30,
+                      "word": [
+                        0,
+                        50,
+                        107,
+                        79,
+                        90
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    1,
+                    6
+                  ],
+                  "actual": 4,
+                  "alternative": 17,
+                  "mode": "legacy",
+                  "read_address": 50,
+                  "target": [
+                    2,
+                    7,
+                    10
+                  ],
+                  "tick": 202964
+                },
+                "pending": true,
+                "root": {
+                  "accepted": [
+                    {
+                      "actor": [
+                        2,
+                        7
+                      ],
+                      "raw": [
+                        91,
+                        117,
+                        72,
+                        96,
+                        50
+                      ],
+                      "reads": [
+                        [
+                          117,
+                          1
+                        ],
+                        [
+                          72,
+                          160
+                        ],
+                        [
+                          96,
+                          157
+                        ]
+                      ],
+                      "window": 25
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 4,
+                  "alternative": 17,
+                  "mode": "legacy",
+                  "target": [
+                    1,
+                    6,
+                    10
+                  ],
+                  "tick": 202930
+                }
+              }
+            ]
+          },
+          {
+            "field": 10,
+            "loops": [
+              {
+                "alternative": 1,
+                "firstfill": false,
+                "last": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        188,
+                        176,
+                        22,
+                        161,
+                        10
+                      ],
+                      "reads": [
+                        [
+                          56,
+                          20
+                        ],
+                        [
+                          22,
+                          26
+                        ],
+                        [
+                          41,
+                          4
+                        ]
+                      ],
+                      "window": 5,
+                      "word": [
+                        2,
+                        56,
+                        22,
+                        41,
+                        10
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 2,
+                  "alternative": 1,
+                  "mode": "legacy",
+                  "read_address": 56,
+                  "target": [
+                    0,
+                    6,
+                    10
+                  ],
+                  "tick": 203009
+                },
+                "middle": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        30,
+                        201,
+                        98,
+                        93,
+                        176
+                      ],
+                      "reads": [
+                        [
+                          81,
+                          112
+                        ],
+                        [
+                          93,
+                          23
+                        ]
+                      ],
+                      "window": 0,
+                      "word": [
+                        0,
+                        81,
+                        98,
+                        93,
+                        56
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    1,
+                    6
+                  ],
+                  "actual": 20,
+                  "alternative": 23,
+                  "mode": "legacy",
+                  "read_address": 93,
+                  "target": [
+                    1,
+                    6,
+                    16
+                  ],
+                  "tick": 202991
+                },
+                "pending": true,
+                "root": {
+                  "accepted": [
+                    {
+                      "actor": [
+                        2,
+                        7
+                      ],
+                      "raw": [
+                        126,
+                        64,
+                        67,
+                        197,
+                        93
+                      ],
+                      "reads": [
+                        [
+                          64,
+                          199
+                        ],
+                        [
+                          77,
+                          44
+                        ]
+                      ],
+                      "window": 20
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 23,
+                  "alternative": 89,
+                  "mode": "legacy",
+                  "target": [
+                    2,
+                    7,
+                    13
+                  ],
+                  "tick": 202882
+                }
+              }
+            ]
+          },
+          {
+            "field": 14,
+            "loops": [
+              {
+                "alternative": 8,
+                "firstfill": false,
+                "last": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        234,
+                        77,
+                        123,
+                        210,
+                        134
+                      ],
+                      "reads": [
+                        [
+                          77,
+                          44
+                        ],
+                        [
+                          90,
+                          225
+                        ]
+                      ],
+                      "window": 20,
+                      "word": [
+                        0,
+                        77,
+                        3,
+                        90,
+                        14
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 44,
+                  "alternative": 8,
+                  "mode": "legacy",
+                  "read_address": 77,
+                  "target": [
+                    0,
+                    6,
+                    14
+                  ],
+                  "tick": 202909
+                },
+                "middle": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        198,
+                        233,
+                        165,
+                        109,
+                        77
+                      ],
+                      "reads": [
+                        [
+                          113,
+                          107
+                        ],
+                        [
+                          109,
+                          63
+                        ]
+                      ],
+                      "window": 20,
+                      "word": [
+                        0,
+                        113,
+                        45,
+                        109,
+                        77
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    1,
+                    6
+                  ],
+                  "actual": 44,
+                  "alternative": 8,
+                  "mode": "legacy",
+                  "read_address": 109,
+                  "target": [
+                    1,
+                    6,
+                    37
+                  ],
+                  "tick": 202873
+                },
+                "pending": true,
+                "root": {
+                  "accepted": [
+                    {
+                      "actor": [
+                        2,
+                        7
+                      ],
+                      "raw": [
+                        13,
+                        242,
+                        143,
+                        81,
+                        109
+                      ],
+                      "reads": [
+                        [
+                          2,
+                          24
+                        ],
+                        [
+                          23,
+                          39
+                        ],
+                        [
+                          81,
+                          66
+                        ]
+                      ],
+                      "window": 15
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 63,
+                  "alternative": 33,
+                  "mode": "legacy",
+                  "target": [
+                    2,
+                    7,
+                    29
+                  ],
+                  "tick": 202861
+                }
+              }
+            ]
+          },
+          {
+            "field": 22,
+            "loops": [
+              {
+                "alternative": 23,
+                "firstfill": false,
+                "last": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        120,
+                        56,
+                        196,
+                        220,
+                        22
+                      ],
+                      "reads": [
+                        [
+                          56,
+                          20
+                        ],
+                        [
+                          100,
+                          214
+                        ]
+                      ],
+                      "window": 10,
+                      "word": [
+                        0,
+                        56,
+                        76,
+                        100,
+                        22
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 20,
+                  "alternative": 23,
+                  "mode": "legacy",
+                  "read_address": 56,
+                  "target": [
+                    0,
+                    6,
+                    22
+                  ],
+                  "tick": 203026
+                },
+                "middle": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        30,
+                        201,
+                        98,
+                        93,
+                        176
+                      ],
+                      "reads": [
+                        [
+                          81,
+                          112
+                        ],
+                        [
+                          93,
+                          23
+                        ]
+                      ],
+                      "window": 0,
+                      "word": [
+                        0,
+                        81,
+                        98,
+                        93,
+                        56
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    1,
+                    6
+                  ],
+                  "actual": 20,
+                  "alternative": 23,
+                  "mode": "legacy",
+                  "read_address": 93,
+                  "target": [
+                    1,
+                    6,
+                    16
+                  ],
+                  "tick": 202991
+                },
+                "pending": true,
+                "root": {
+                  "accepted": [
+                    {
+                      "actor": [
+                        2,
+                        7
+                      ],
+                      "raw": [
+                        126,
+                        64,
+                        67,
+                        197,
+                        93
+                      ],
+                      "reads": [
+                        [
+                          64,
+                          199
+                        ],
+                        [
+                          77,
+                          44
+                        ]
+                      ],
+                      "window": 20
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 23,
+                  "alternative": 89,
+                  "mode": "legacy",
+                  "target": [
+                    2,
+                    7,
+                    13
+                  ],
+                  "tick": 202882
+                }
+              }
+            ]
+          },
+          {
+            "field": 24,
+            "loops": [
+              {
+                "alternative": 17,
+                "firstfill": false,
+                "last": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        228,
+                        67,
+                        52,
+                        34,
+                        144
+                      ],
+                      "reads": [
+                        [
+                          67,
+                          4
+                        ],
+                        [
+                          34,
+                          0
+                        ]
+                      ],
+                      "window": 0,
+                      "word": [
+                        0,
+                        67,
+                        52,
+                        34,
+                        24
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 4,
+                  "alternative": 17,
+                  "mode": "legacy",
+                  "read_address": 67,
+                  "target": [
+                    0,
+                    6,
+                    24
+                  ],
+                  "tick": 202994
+                },
+                "middle": {
+                  "accepted": [
+                    {
+                      "raw": [
+                        174,
+                        50,
+                        137,
+                        41,
+                        187
+                      ],
+                      "reads": [
+                        [
+                          50,
+                          4
+                        ],
+                        [
+                          41,
+                          91
+                        ]
+                      ],
+                      "window": 30,
+                      "word": [
+                        0,
+                        50,
+                        17,
+                        41,
+                        67
+                      ]
+                    }
+                  ],
+                  "actor": [
+                    1,
+                    6
+                  ],
+                  "actual": 4,
+                  "alternative": 17,
+                  "mode": "legacy",
+                  "read_address": 50,
+                  "target": [
+                    1,
+                    6,
+                    27
+                  ],
+                  "tick": 202961
+                },
+                "pending": true,
+                "root": {
+                  "accepted": [
+                    {
+                      "actor": [
+                        2,
+                        7
+                      ],
+                      "raw": [
+                        91,
+                        117,
+                        72,
+                        96,
+                        50
+                      ],
+                      "reads": [
+                        [
+                          117,
+                          1
+                        ],
+                        [
+                          72,
+                          160
+                        ],
+                        [
+                          96,
+                          157
+                        ]
+                      ],
+                      "window": 25
+                    }
+                  ],
+                  "actor": [
+                    2,
+                    7
+                  ],
+                  "actual": 4,
+                  "alternative": 17,
+                  "mode": "legacy",
+                  "target": [
+                    1,
+                    6,
+                    10
+                  ],
+                  "tick": 202930
+                }
+              }
+            ]
+          }
+        ],
+        "generation": 12,
+        "handle": [
+          0,
+          6
+        ],
+        "parent": [
+          2,
+          7
+        ],
+        "tick": 203034
+      }
+    ],
+    "boundary": "Each of three effective writes has one actual writer identity; second/third share actual exact previous write version and all accepted proposals read altered address, agree on propagated changed output, and do not directly use changed address as own operation word. Other reads and actual operations fixed. A\u2192B\u2192A role recurrence is not full causal trajectory, unique functional identity, or proof of recursive accumulation.",
+    "cycles": {
+      "3": {
+        "birth_final_return_fields": 6,
+        "births_with_return_path": 1,
+        "cross_actor_sensitive_edges": 15883,
+        "firstfill_return_paths": 1,
+        "firstfill_return_target_changes": 1,
+        "pending_return_paths": 8,
+        "pending_return_target_changes": 8,
+        "return_paths": 6725,
+        "return_target_changes": 5348,
+        "single_actor_effective_targets": 20418
+      }
+    },
+    "examples": {
+      "3:return_path": [
+        {
+          "alternative": 8,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  217,
+                  205,
+                  137,
+                  200,
+                  209
+                ],
+                "reads": [
+                  [
+                    85,
+                    194
+                  ],
+                  [
+                    17,
+                    50
+                  ],
+                  [
+                    80,
+                    2
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  1,
+                  85,
+                  17,
+                  80,
+                  89
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 0,
+            "alternative": 8,
+            "mode": "legacy",
+            "read_address": 80,
+            "target": [
+              2,
+              7,
+              9
+            ],
+            "tick": 202836
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  187,
+                  204,
+                  175,
+                  94,
+                  200
+                ],
+                "reads": [
+                  [
+                    84,
+                    104
+                  ],
+                  [
+                    55,
+                    132
+                  ],
+                  [
+                    94,
+                    6
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  1,
+                  84,
+                  55,
+                  94,
+                  80
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 2,
+            "alternative": 236,
+            "mode": "legacy",
+            "read_address": 94,
+            "target": [
+              2,
+              7,
+              0
+            ],
+            "tick": 202818
+          },
+          "pending": false,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  7,
+                  5,
+                  82,
+                  28,
+                  94
+                ],
+                "reads": [
+                  [
+                    5,
+                    30
+                  ],
+                  [
+                    82,
+                    60
+                  ],
+                  [
+                    28,
+                    12
+                  ]
+                ],
+                "window": 15
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 6,
+            "alternative": 0,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              14
+            ],
+            "tick": 202774
+          }
+        },
+        {
+          "alternative": 2,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  156,
+                  40,
+                  175,
+                  3,
+                  33
+                ],
+                "reads": [
+                  [
+                    40,
+                    45
+                  ],
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  40,
+                  55,
+                  3,
+                  33
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 0,
+            "alternative": 2,
+            "mode": "legacy",
+            "read_address": 40,
+            "target": [
+              0,
+              6,
+              33
+            ],
+            "tick": 202847
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  128,
+                  87,
+                  83,
+                  182,
+                  40
+                ],
+                "reads": [
+                  [
+                    87,
+                    242
+                  ],
+                  [
+                    83,
+                    120
+                  ],
+                  [
+                    62,
+                    77
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  2,
+                  87,
+                  83,
+                  62,
+                  40
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 45,
+            "alternative": 122,
+            "mode": "legacy",
+            "read_address": 62,
+            "target": [
+              1,
+              6,
+              0
+            ],
+            "tick": 202836
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  54,
+                  64,
+                  144,
+                  199,
+                  62
+                ],
+                "reads": [
+                  [
+                    64,
+                    77
+                  ],
+                  [
+                    79,
+                    221
+                  ]
+                ],
+                "window": 35
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 77,
+            "alternative": 154,
+            "mode": "legacy",
+            "target": [
+              1,
+              6,
+              22
+            ],
+            "tick": 202757
+          }
+        },
+        {
+          "alternative": 54,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  146,
+                  76,
+                  77,
+                  70,
+                  77
+                ],
+                "reads": [
+                  [
+                    76,
+                    37
+                  ],
+                  [
+                    77,
+                    157
+                  ],
+                  [
+                    70,
+                    103
+                  ]
+                ],
+                "window": 20,
+                "word": [
+                  2,
+                  76,
+                  77,
+                  70,
+                  77
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 86,
+            "alternative": 54,
+            "mode": "legacy",
+            "read_address": 76,
+            "target": [
+              1,
+              6,
+              37
+            ],
+            "tick": 202862
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  175,
+                  31,
+                  149,
+                  116,
+                  196
+                ],
+                "reads": [
+                  [
+                    31,
+                    32
+                  ],
+                  [
+                    29,
+                    5
+                  ],
+                  [
+                    116,
+                    132
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  1,
+                  31,
+                  29,
+                  116,
+                  76
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 37,
+            "alternative": 5,
+            "mode": "legacy",
+            "read_address": 116,
+            "target": [
+              1,
+              6,
+              36
+            ],
+            "tick": 202849
+          },
+          "pending": false,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  1,
+                  6
+                ],
+                "raw": [
+                  187,
+                  50,
+                  175,
+                  50,
+                  236
+                ],
+                "reads": [
+                  [
+                    50,
+                    141
+                  ],
+                  [
+                    55,
+                    132
+                  ],
+                  [
+                    50,
+                    141
+                  ]
+                ],
+                "window": 0
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 132,
+            "alternative": 8,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              36
+            ],
+            "tick": 202815
+          }
+        },
+        {
+          "alternative": 25,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  206,
+                  238,
+                  45,
+                  65,
+                  42
+                ],
+                "reads": [
+                  [
+                    118,
+                    0
+                  ],
+                  [
+                    45,
+                    82
+                  ],
+                  [
+                    65,
+                    56
+                  ]
+                ],
+                "window": 15,
+                "word": [
+                  2,
+                  118,
+                  45,
+                  65,
+                  42
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 30,
+            "alternative": 25,
+            "mode": "legacy",
+            "read_address": 118,
+            "target": [
+              1,
+              6,
+              2
+            ],
+            "tick": 202876
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  187,
+                  50,
+                  220,
+                  216,
+                  118
+                ],
+                "reads": [
+                  [
+                    50,
+                    149
+                  ],
+                  [
+                    100,
+                    66
+                  ],
+                  [
+                    96,
+                    5
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  1,
+                  50,
+                  100,
+                  96,
+                  118
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 0,
+            "alternative": 51,
+            "mode": "legacy",
+            "read_address": 96,
+            "target": [
+              2,
+              7,
+              38
+            ],
+            "tick": 202812
+          },
+          "pending": false,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  103,
+                  142,
+                  100,
+                  3,
+                  216
+                ],
+                "reads": [
+                  [
+                    22,
+                    30
+                  ],
+                  [
+                    100,
+                    66
+                  ],
+                  [
+                    3,
+                    7
+                  ]
+                ],
+                "window": 35
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 5,
+            "alternative": 82,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              16
+            ],
+            "tick": 202762
+          }
+        },
+        {
+          "alternative": 7,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  126,
+                  64,
+                  67,
+                  197,
+                  93
+                ],
+                "reads": [
+                  [
+                    64,
+                    199
+                  ],
+                  [
+                    77,
+                    44
+                  ]
+                ],
+                "window": 20,
+                "word": [
+                  0,
+                  64,
+                  67,
+                  77,
+                  93
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 23,
+            "alternative": 7,
+            "mode": "legacy",
+            "read_address": 77,
+            "target": [
+              2,
+              7,
+              13
+            ],
+            "tick": 202882
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  198,
+                  233,
+                  165,
+                  109,
+                  77
+                ],
+                "reads": [
+                  [
+                    113,
+                    107
+                  ],
+                  [
+                    109,
+                    63
+                  ]
+                ],
+                "window": 20,
+                "word": [
+                  0,
+                  113,
+                  45,
+                  109,
+                  77
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 44,
+            "alternative": 8,
+            "mode": "legacy",
+            "read_address": 109,
+            "target": [
+              1,
+              6,
+              37
+            ],
+            "tick": 202873
+          },
+          "pending": false,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  13,
+                  242,
+                  143,
+                  81,
+                  109
+                ],
+                "reads": [
+                  [
+                    2,
+                    24
+                  ],
+                  [
+                    23,
+                    39
+                  ],
+                  [
+                    81,
+                    66
+                  ]
+                ],
+                "window": 15
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 63,
+            "alternative": 33,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              29
+            ],
+            "tick": 202861
+          }
+        },
+        {
+          "alternative": 119,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  92,
+                  157,
+                  53,
+                  80,
+                  109
+                ],
+                "reads": [
+                  [
+                    37,
+                    71
+                  ],
+                  [
+                    53,
+                    188
+                  ],
+                  [
+                    80,
+                    2
+                  ]
+                ],
+                "window": 15,
+                "word": [
+                  2,
+                  37,
+                  53,
+                  80,
+                  109
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 1,
+            "alternative": 119,
+            "mode": "legacy",
+            "read_address": 80,
+            "target": [
+              2,
+              7,
+              29
+            ],
+            "tick": 202890
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  187,
+                  204,
+                  175,
+                  94,
+                  200
+                ],
+                "reads": [
+                  [
+                    84,
+                    104
+                  ],
+                  [
+                    55,
+                    132
+                  ],
+                  [
+                    94,
+                    6
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  1,
+                  84,
+                  55,
+                  94,
+                  80
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 2,
+            "alternative": 236,
+            "mode": "legacy",
+            "read_address": 94,
+            "target": [
+              2,
+              7,
+              0
+            ],
+            "tick": 202818
+          },
+          "pending": false,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  7,
+                  5,
+                  82,
+                  28,
+                  94
+                ],
+                "reads": [
+                  [
+                    5,
+                    30
+                  ],
+                  [
+                    82,
+                    60
+                  ],
+                  [
+                    28,
+                    12
+                  ]
+                ],
+                "window": 15
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 6,
+            "alternative": 0,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              14
+            ],
+            "tick": 202774
+          }
+        },
+        {
+          "alternative": 20,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  67,
+                  238,
+                  156,
+                  31,
+                  187
+                ],
+                "reads": [
+                  [
+                    118,
+                    0
+                  ],
+                  [
+                    36,
+                    1
+                  ],
+                  [
+                    31,
+                    32
+                  ]
+                ],
+                "window": 20,
+                "word": [
+                  1,
+                  118,
+                  36,
+                  31,
+                  67
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 1,
+            "alternative": 20,
+            "mode": "legacy",
+            "read_address": 118,
+            "target": [
+              1,
+              6,
+              27
+            ],
+            "tick": 202900
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  187,
+                  50,
+                  220,
+                  216,
+                  118
+                ],
+                "reads": [
+                  [
+                    50,
+                    149
+                  ],
+                  [
+                    100,
+                    66
+                  ],
+                  [
+                    96,
+                    5
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  1,
+                  50,
+                  100,
+                  96,
+                  118
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 0,
+            "alternative": 51,
+            "mode": "legacy",
+            "read_address": 96,
+            "target": [
+              2,
+              7,
+              38
+            ],
+            "tick": 202812
+          },
+          "pending": false,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  103,
+                  142,
+                  100,
+                  3,
+                  216
+                ],
+                "reads": [
+                  [
+                    22,
+                    30
+                  ],
+                  [
+                    100,
+                    66
+                  ],
+                  [
+                    3,
+                    7
+                  ]
+                ],
+                "window": 35
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 5,
+            "alternative": 82,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              16
+            ],
+            "tick": 202762
+          }
+        },
+        {
+          "alternative": 38,
+          "firstfill": true,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  128,
+                  118,
+                  191,
+                  217,
+                  35
+                ],
+                "reads": [
+                  [
+                    118,
+                    0
+                  ],
+                  [
+                    71,
+                    225
+                  ],
+                  [
+                    97,
+                    53
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  2,
+                  118,
+                  71,
+                  97,
+                  35
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 38,
+            "mode": "legacy",
+            "read_address": 118,
+            "target": [
+              0,
+              6,
+              35
+            ],
+            "tick": 202902
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  187,
+                  50,
+                  220,
+                  216,
+                  118
+                ],
+                "reads": [
+                  [
+                    50,
+                    149
+                  ],
+                  [
+                    100,
+                    66
+                  ],
+                  [
+                    96,
+                    5
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  1,
+                  50,
+                  100,
+                  96,
+                  118
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 0,
+            "alternative": 51,
+            "mode": "legacy",
+            "read_address": 96,
+            "target": [
+              2,
+              7,
+              38
+            ],
+            "tick": 202812
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  103,
+                  142,
+                  100,
+                  3,
+                  216
+                ],
+                "reads": [
+                  [
+                    22,
+                    30
+                  ],
+                  [
+                    100,
+                    66
+                  ],
+                  [
+                    3,
+                    7
+                  ]
+                ],
+                "window": 35
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 5,
+            "alternative": 82,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              16
+            ],
+            "tick": 202762
+          }
+        }
+      ]
+    },
+    "native_calls": 0,
+    "pending_return_path_disposition": [
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                156,
+                0,
+                175,
+                3,
+                33
+              ],
+              "reads": [
+                [
+                  0,
+                  37
+                ],
+                [
+                  3,
+                  5
+                ]
+              ],
+              "window": 25
+            }
+          ],
+          "before": 0,
+          "tick": 202849,
+          "value": 2
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                188,
+                113,
+                135,
+                155,
+                33
+              ],
+              "reads": [
+                [
+                  113,
+                  37
+                ],
+                [
+                  15,
+                  0
+                ],
+                [
+                  35,
+                  40
+                ]
+              ],
+              "window": 25
+            }
+          ],
+          "before": 2,
+          "tick": 202917,
+          "value": 37
+        },
+        "loop": {
+          "alternative": 2,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  156,
+                  40,
+                  175,
+                  3,
+                  33
+                ],
+                "reads": [
+                  [
+                    40,
+                    45
+                  ],
+                  [
+                    3,
+                    5
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  0,
+                  40,
+                  55,
+                  3,
+                  33
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 0,
+            "alternative": 2,
+            "mode": "legacy",
+            "read_address": 40,
+            "target": [
+              0,
+              6,
+              33
+            ],
+            "tick": 202847
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  128,
+                  87,
+                  83,
+                  182,
+                  40
+                ],
+                "reads": [
+                  [
+                    87,
+                    242
+                  ],
+                  [
+                    83,
+                    120
+                  ],
+                  [
+                    62,
+                    77
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  2,
+                  87,
+                  83,
+                  62,
+                  40
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 45,
+            "alternative": 122,
+            "mode": "legacy",
+            "read_address": 62,
+            "target": [
+              1,
+              6,
+              0
+            ],
+            "tick": 202836
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  54,
+                  64,
+                  144,
+                  199,
+                  62
+                ],
+                "reads": [
+                  [
+                    64,
+                    77
+                  ],
+                  [
+                    79,
+                    221
+                  ]
+                ],
+                "window": 35
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 77,
+            "alternative": 154,
+            "mode": "legacy",
+            "target": [
+              1,
+              6,
+              22
+            ],
+            "tick": 202757
+          }
+        },
+        "target": [
+          0,
+          6,
+          33
+        ]
+      },
+      {
+        "first_overwrite": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                43,
+                39,
+                65,
+                214,
+                35
+              ],
+              "reads": [
+                [
+                  39,
+                  25
+                ],
+                [
+                  65,
+                  3
+                ],
+                [
+                  94,
+                  4
+                ]
+              ],
+              "window": 5
+            }
+          ],
+          "before": 40,
+          "tick": 203027,
+          "value": 0
+        },
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                43,
+                39,
+                65,
+                214,
+                35
+              ],
+              "reads": [
+                [
+                  39,
+                  25
+                ],
+                [
+                  65,
+                  3
+                ],
+                [
+                  94,
+                  4
+                ]
+              ],
+              "window": 5
+            }
+          ],
+          "before": 40,
+          "tick": 203027,
+          "value": 0
+        },
+        "loop": {
+          "alternative": 38,
+          "firstfill": true,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  128,
+                  118,
+                  191,
+                  217,
+                  35
+                ],
+                "reads": [
+                  [
+                    118,
+                    0
+                  ],
+                  [
+                    71,
+                    225
+                  ],
+                  [
+                    97,
+                    53
+                  ]
+                ],
+                "window": 25,
+                "word": [
+                  2,
+                  118,
+                  71,
+                  97,
+                  35
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 40,
+            "alternative": 38,
+            "mode": "legacy",
+            "read_address": 118,
+            "target": [
+              0,
+              6,
+              35
+            ],
+            "tick": 202902
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  187,
+                  50,
+                  220,
+                  216,
+                  118
+                ],
+                "reads": [
+                  [
+                    50,
+                    149
+                  ],
+                  [
+                    100,
+                    66
+                  ],
+                  [
+                    96,
+                    5
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  1,
+                  50,
+                  100,
+                  96,
+                  118
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 0,
+            "alternative": 51,
+            "mode": "legacy",
+            "read_address": 96,
+            "target": [
+              2,
+              7,
+              38
+            ],
+            "tick": 202812
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  103,
+                  142,
+                  100,
+                  3,
+                  216
+                ],
+                "reads": [
+                  [
+                    22,
+                    30
+                  ],
+                  [
+                    100,
+                    66
+                  ],
+                  [
+                    3,
+                    7
+                  ]
+                ],
+                "window": 35
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 5,
+            "alternative": 82,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              16
+            ],
+            "tick": 202762
+          }
+        },
+        "target": [
+          0,
+          6,
+          35
+        ]
+      },
+      {
+        "first_overwrite": null,
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                234,
+                77,
+                123,
+                210,
+                134
+              ],
+              "reads": [
+                [
+                  77,
+                  44
+                ],
+                [
+                  90,
+                  225
+                ]
+              ],
+              "window": 20
+            }
+          ],
+          "before": 82,
+          "tick": 202909,
+          "value": 44
+        },
+        "loop": {
+          "alternative": 8,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  234,
+                  77,
+                  123,
+                  210,
+                  134
+                ],
+                "reads": [
+                  [
+                    77,
+                    44
+                  ],
+                  [
+                    90,
+                    225
+                  ]
+                ],
+                "window": 20,
+                "word": [
+                  0,
+                  77,
+                  3,
+                  90,
+                  14
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 44,
+            "alternative": 8,
+            "mode": "legacy",
+            "read_address": 77,
+            "target": [
+              0,
+              6,
+              14
+            ],
+            "tick": 202909
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  198,
+                  233,
+                  165,
+                  109,
+                  77
+                ],
+                "reads": [
+                  [
+                    113,
+                    107
+                  ],
+                  [
+                    109,
+                    63
+                  ]
+                ],
+                "window": 20,
+                "word": [
+                  0,
+                  113,
+                  45,
+                  109,
+                  77
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 44,
+            "alternative": 8,
+            "mode": "legacy",
+            "read_address": 109,
+            "target": [
+              1,
+              6,
+              37
+            ],
+            "tick": 202873
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  13,
+                  242,
+                  143,
+                  81,
+                  109
+                ],
+                "reads": [
+                  [
+                    2,
+                    24
+                  ],
+                  [
+                    23,
+                    39
+                  ],
+                  [
+                    81,
+                    66
+                  ]
+                ],
+                "window": 15
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 63,
+            "alternative": 33,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              29
+            ],
+            "tick": 202861
+          }
+        },
+        "target": [
+          0,
+          6,
+          14
+        ]
+      },
+      {
+        "first_overwrite": null,
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                228,
+                67,
+                52,
+                34,
+                144
+              ],
+              "reads": [
+                [
+                  67,
+                  4
+                ],
+                [
+                  34,
+                  0
+                ]
+              ],
+              "window": 0
+            }
+          ],
+          "before": 10,
+          "tick": 202994,
+          "value": 4
+        },
+        "loop": {
+          "alternative": 17,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  228,
+                  67,
+                  52,
+                  34,
+                  144
+                ],
+                "reads": [
+                  [
+                    67,
+                    4
+                  ],
+                  [
+                    34,
+                    0
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  67,
+                  52,
+                  34,
+                  24
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 4,
+            "alternative": 17,
+            "mode": "legacy",
+            "read_address": 67,
+            "target": [
+              0,
+              6,
+              24
+            ],
+            "tick": 202994
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  174,
+                  50,
+                  137,
+                  41,
+                  187
+                ],
+                "reads": [
+                  [
+                    50,
+                    4
+                  ],
+                  [
+                    41,
+                    91
+                  ]
+                ],
+                "window": 30,
+                "word": [
+                  0,
+                  50,
+                  17,
+                  41,
+                  67
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 17,
+            "mode": "legacy",
+            "read_address": 50,
+            "target": [
+              1,
+              6,
+              27
+            ],
+            "tick": 202961
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  91,
+                  117,
+                  72,
+                  96,
+                  50
+                ],
+                "reads": [
+                  [
+                    117,
+                    1
+                  ],
+                  [
+                    72,
+                    160
+                  ],
+                  [
+                    96,
+                    157
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 4,
+            "alternative": 17,
+            "mode": "legacy",
+            "target": [
+              1,
+              6,
+              10
+            ],
+            "tick": 202930
+          }
+        },
+        "target": [
+          0,
+          6,
+          24
+        ]
+      },
+      {
+        "first_overwrite": null,
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                115,
+                210,
+                74,
+                65,
+                7
+              ],
+              "reads": [
+                [
+                  90,
+                  4
+                ],
+                [
+                  74,
+                  147
+                ],
+                [
+                  65,
+                  3
+                ]
+              ],
+              "window": 5
+            }
+          ],
+          "before": 11,
+          "tick": 202997,
+          "value": 1
+        },
+        "loop": {
+          "alternative": 2,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  115,
+                  210,
+                  74,
+                  65,
+                  7
+                ],
+                "reads": [
+                  [
+                    90,
+                    4
+                  ],
+                  [
+                    74,
+                    147
+                  ],
+                  [
+                    65,
+                    3
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  1,
+                  90,
+                  74,
+                  65,
+                  7
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 1,
+            "alternative": 2,
+            "mode": "legacy",
+            "read_address": 90,
+            "target": [
+              0,
+              6,
+              7
+            ],
+            "tick": 202997
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  174,
+                  50,
+                  227,
+                  79,
+                  90
+                ],
+                "reads": [
+                  [
+                    50,
+                    4
+                  ],
+                  [
+                    79,
+                    56
+                  ]
+                ],
+                "window": 30,
+                "word": [
+                  0,
+                  50,
+                  107,
+                  79,
+                  90
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 4,
+            "alternative": 17,
+            "mode": "legacy",
+            "read_address": 50,
+            "target": [
+              2,
+              7,
+              10
+            ],
+            "tick": 202964
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  91,
+                  117,
+                  72,
+                  96,
+                  50
+                ],
+                "reads": [
+                  [
+                    117,
+                    1
+                  ],
+                  [
+                    72,
+                    160
+                  ],
+                  [
+                    96,
+                    157
+                  ]
+                ],
+                "window": 25
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 4,
+            "alternative": 17,
+            "mode": "legacy",
+            "target": [
+              1,
+              6,
+              10
+            ],
+            "tick": 202930
+          }
+        },
+        "target": [
+          0,
+          6,
+          7
+        ]
+      },
+      {
+        "first_overwrite": null,
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                30,
+                230,
+                1,
+                35,
+                1
+              ],
+              "reads": [
+                [
+                  110,
+                  15
+                ],
+                [
+                  35,
+                  40
+                ]
+              ],
+              "window": 5
+            }
+          ],
+          "before": 22,
+          "tick": 202999,
+          "value": 15
+        },
+        "loop": {
+          "alternative": 9,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  30,
+                  230,
+                  1,
+                  35,
+                  1
+                ],
+                "reads": [
+                  [
+                    110,
+                    15
+                  ],
+                  [
+                    35,
+                    40
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  0,
+                  110,
+                  1,
+                  35,
+                  1
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 15,
+            "alternative": 9,
+            "mode": "legacy",
+            "read_address": 110,
+            "target": [
+              0,
+              6,
+              1
+            ],
+            "tick": 202999
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  139,
+                  60,
+                  110,
+                  223,
+                  110
+                ],
+                "reads": [
+                  [
+                    60,
+                    239
+                  ],
+                  [
+                    110,
+                    6
+                  ],
+                  [
+                    103,
+                    23
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  1,
+                  60,
+                  110,
+                  103,
+                  110
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 15,
+            "alternative": 49,
+            "mode": "legacy",
+            "read_address": 103,
+            "target": [
+              2,
+              7,
+              30
+            ],
+            "tick": 202986
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  146,
+                  221,
+                  0,
+                  184,
+                  223
+                ],
+                "reads": [
+                  [
+                    101,
+                    239
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    64,
+                    24
+                  ]
+                ],
+                "window": 0
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 23,
+            "alternative": 98,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              23
+            ],
+            "tick": 202984
+          }
+        },
+        "target": [
+          0,
+          6,
+          1
+        ]
+      },
+      {
+        "first_overwrite": null,
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                188,
+                176,
+                22,
+                161,
+                10
+              ],
+              "reads": [
+                [
+                  56,
+                  20
+                ],
+                [
+                  22,
+                  26
+                ],
+                [
+                  41,
+                  4
+                ]
+              ],
+              "window": 5
+            }
+          ],
+          "before": 0,
+          "tick": 203009,
+          "value": 2
+        },
+        "loop": {
+          "alternative": 1,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  188,
+                  176,
+                  22,
+                  161,
+                  10
+                ],
+                "reads": [
+                  [
+                    56,
+                    20
+                  ],
+                  [
+                    22,
+                    26
+                  ],
+                  [
+                    41,
+                    4
+                  ]
+                ],
+                "window": 5,
+                "word": [
+                  2,
+                  56,
+                  22,
+                  41,
+                  10
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 2,
+            "alternative": 1,
+            "mode": "legacy",
+            "read_address": 56,
+            "target": [
+              0,
+              6,
+              10
+            ],
+            "tick": 203009
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  30,
+                  201,
+                  98,
+                  93,
+                  176
+                ],
+                "reads": [
+                  [
+                    81,
+                    112
+                  ],
+                  [
+                    93,
+                    23
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  81,
+                  98,
+                  93,
+                  56
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 20,
+            "alternative": 23,
+            "mode": "legacy",
+            "read_address": 93,
+            "target": [
+              1,
+              6,
+              16
+            ],
+            "tick": 202991
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  126,
+                  64,
+                  67,
+                  197,
+                  93
+                ],
+                "reads": [
+                  [
+                    64,
+                    199
+                  ],
+                  [
+                    77,
+                    44
+                  ]
+                ],
+                "window": 20
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 23,
+            "alternative": 89,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              13
+            ],
+            "tick": 202882
+          }
+        },
+        "target": [
+          0,
+          6,
+          10
+        ]
+      },
+      {
+        "first_overwrite": null,
+        "last_effective_pending_write": {
+          "accepted": [
+            {
+              "actor": [
+                2,
+                7
+              ],
+              "raw": [
+                120,
+                56,
+                196,
+                220,
+                22
+              ],
+              "reads": [
+                [
+                  56,
+                  20
+                ],
+                [
+                  100,
+                  214
+                ]
+              ],
+              "window": 10
+            }
+          ],
+          "before": 26,
+          "tick": 203026,
+          "value": 20
+        },
+        "loop": {
+          "alternative": 23,
+          "firstfill": false,
+          "last": {
+            "accepted": [
+              {
+                "raw": [
+                  120,
+                  56,
+                  196,
+                  220,
+                  22
+                ],
+                "reads": [
+                  [
+                    56,
+                    20
+                  ],
+                  [
+                    100,
+                    214
+                  ]
+                ],
+                "window": 10,
+                "word": [
+                  0,
+                  56,
+                  76,
+                  100,
+                  22
+                ]
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 20,
+            "alternative": 23,
+            "mode": "legacy",
+            "read_address": 56,
+            "target": [
+              0,
+              6,
+              22
+            ],
+            "tick": 203026
+          },
+          "middle": {
+            "accepted": [
+              {
+                "raw": [
+                  30,
+                  201,
+                  98,
+                  93,
+                  176
+                ],
+                "reads": [
+                  [
+                    81,
+                    112
+                  ],
+                  [
+                    93,
+                    23
+                  ]
+                ],
+                "window": 0,
+                "word": [
+                  0,
+                  81,
+                  98,
+                  93,
+                  56
+                ]
+              }
+            ],
+            "actor": [
+              1,
+              6
+            ],
+            "actual": 20,
+            "alternative": 23,
+            "mode": "legacy",
+            "read_address": 93,
+            "target": [
+              1,
+              6,
+              16
+            ],
+            "tick": 202991
+          },
+          "pending": true,
+          "root": {
+            "accepted": [
+              {
+                "actor": [
+                  2,
+                  7
+                ],
+                "raw": [
+                  126,
+                  64,
+                  67,
+                  197,
+                  93
+                ],
+                "reads": [
+                  [
+                    64,
+                    199
+                  ],
+                  [
+                    77,
+                    44
+                  ]
+                ],
+                "window": 20
+              }
+            ],
+            "actor": [
+              2,
+              7
+            ],
+            "actual": 23,
+            "alternative": 89,
+            "mode": "legacy",
+            "target": [
+              2,
+              7,
+              13
+            ],
+            "tick": 202882
+          }
+        },
+        "target": [
+          0,
+          6,
+          22
+        ]
+      }
+    ],
+    "return_path_types": {
+      "3": {
+        "legacy/legacy/legacy": 6199,
+        "legacy/legacy/relative": 110,
+        "legacy/relative/legacy": 174,
+        "legacy/relative/relative": 1,
+        "relative/legacy/legacy": 230,
+        "relative/legacy/relative": 6,
+        "relative/relative/legacy": 5
+      }
+    },
+    "status": "EXACT_VERSION_CONDITIONAL_RETURN_PATHS"
+  },
+  "native_calls": 0,
+  "same_field_forms": [],
+  "status": "MATCHED_NATIVE_POSTCUT_ORGANIZATION_RECONSTRUCTED"
+}

@@ -1,0 +1,1728 @@
+{
+  "intervened": {
+    "arm": "intervened",
+    "boundary": "Only actual versioned effective writes; tracked alternatives propagated simultaneously for same root into actual accepted read sets, conditional on read addresses, word/eligibility/arbitration and nontracked values; no historical counterfactual guarantee. No labels constructed from values that are no longer exact versions. INPUT/GATE effective changes clear label. Failed propagation not absence of every possible bridge.",
+    "direct_root_own_use_examples": [
+      {
+        "actual": 0,
+        "alternative": 1,
+        "root": [
+          26,
+          0
+        ],
+        "target": [
+          0,
+          6,
+          15
+        ],
+        "tick": 209421
+      },
+      {
+        "actual": 1,
+        "alternative": 0,
+        "root": [
+          26,
+          0
+        ],
+        "target": [
+          1,
+          7,
+          3
+        ],
+        "tick": 209474
+      }
+    ],
+    "label_timeline": [
+      {
+        "live_fields": 4,
+        "root_field_pairs": 4,
+        "tick": 209402
+      },
+      {
+        "live_fields": 3,
+        "root_field_pairs": 3,
+        "tick": 209404
+      },
+      {
+        "live_fields": 0,
+        "root_field_pairs": 0,
+        "tick": 210100
+      },
+      {
+        "live_fields": 0,
+        "root_field_pairs": 0,
+        "tick": 213656
+      }
+    ],
+    "last_alive": {
+      "(12, 0)": {
+        "fields": 1,
+        "tick": 209413
+      },
+      "(26, 0)": {
+        "fields": 1,
+        "tick": 209558
+      },
+      "(3, 0)": {
+        "fields": 1,
+        "tick": 209402
+      },
+      "(39, 64)": {
+        "fields": 1,
+        "tick": 209738
+      }
+    },
+    "last_propagation": {
+      "(26, 0)": {
+        "actual": 147,
+        "alternative": 7,
+        "target": [
+          1,
+          7,
+          17
+        ],
+        "tick": 209522
+      },
+      "(39, 64)": {
+        "actual": 241,
+        "alternative": 0,
+        "target": [
+          0,
+          6,
+          38
+        ],
+        "tick": 209645
+      }
+    },
+    "metrics": {
+      "propagated_effective_target_root_pairs": 38
+    },
+    "native_calls": 0,
+    "own_production_by_root": {
+      "(26, 0)": 16,
+      "(39, 64)": 7
+    },
+    "pending_candidates": [
+      {
+        "actual": 1,
+        "alternative": 105,
+        "final_birth_value": 59,
+        "first_overwrite": {
+          "actual": 67,
+          "before": 1,
+          "proposals": [
+            {
+              "actor": 1,
+              "kind": "WRITE",
+              "raw": [
+                228,
+                162,
+                144,
+                45,
+                103
+              ],
+              "reads": [
+                [
+                  42,
+                  144
+                ],
+                [
+                  45,
+                  77
+                ]
+              ],
+              "target": 103,
+              "value": 67,
+              "window": 0,
+              "word": [
+                0,
+                42,
+                24,
+                45,
+                103
+              ]
+            }
+          ],
+          "tick": 209575
+        },
+        "node": [
+          209566,
+          "write",
+          2,
+          8,
+          23,
+          39,
+          64
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          2,
+          8,
+          23
+        ],
+        "tick": 209566
+      },
+      {
+        "actual": 55,
+        "alternative": 43,
+        "final_birth_value": 1,
+        "first_overwrite": {
+          "actual": 2,
+          "before": 55,
+          "proposals": [
+            {
+              "actor": 1,
+              "kind": "WRITE",
+              "raw": [
+                56,
+                237,
+                207,
+                37,
+                99
+              ],
+              "reads": [
+                [
+                  117,
+                  22
+                ],
+                [
+                  87,
+                  20
+                ],
+                [
+                  37,
+                  0
+                ]
+              ],
+              "target": 99,
+              "value": 2,
+              "window": 10,
+              "word": [
+                2,
+                117,
+                87,
+                37,
+                99
+              ]
+            }
+          ],
+          "tick": 209646
+        },
+        "node": [
+          209574,
+          "write",
+          2,
+          8,
+          19,
+          39,
+          64
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          2,
+          8,
+          19
+        ],
+        "tick": 209574
+      }
+    ],
+    "root_count": 4,
+    "root_fields": [
+      3,
+      12,
+      26,
+      39
+    ],
+    "root_own_sensitive_consumptions": {
+      "(26, 0)": 2
+    },
+    "second_allocation_tick": 209404,
+    "second_birth_bridges": [],
+    "second_birth_fields": [],
+    "second_birth_own_sensitive_consumptions": [],
+    "witness_dag": {
+      "209402:birth1:1:7:39:39:64": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 18,
+        "alternative": 64,
+        "kind": "birth1",
+        "parents": [],
+        "proposals": [],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          1,
+          7,
+          39
+        ],
+        "tick": 209402
+      },
+      "209480:write:1:7:15:39:64": {
+        "actors": [
+          [
+            0,
+            6
+          ]
+        ],
+        "actual": 50,
+        "alternative": 96,
+        "kind": "write",
+        "parents": [
+          [
+            209402,
+            "birth1",
+            1,
+            7,
+            39,
+            39,
+            64
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 0,
+            "kind": "WRITE",
+            "raw": [
+              25,
+              79,
+              63,
+              26,
+              175
+            ],
+            "reads": [
+              [
+                79,
+                18
+              ],
+              [
+                63,
+                32
+              ],
+              [
+                26,
+                0
+              ]
+            ],
+            "target": 55,
+            "value": 50,
+            "window": 20,
+            "word": [
+              1,
+              79,
+              63,
+              26,
+              55
+            ]
+          }
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          1,
+          7,
+          15
+        ],
+        "tick": 209480
+      },
+      "209536:write:0:6:5:39:64": {
+        "actors": [
+          [
+            0,
+            6
+          ]
+        ],
+        "actual": 55,
+        "alternative": 43,
+        "kind": "write",
+        "parents": [
+          [
+            209402,
+            "birth1",
+            1,
+            7,
+            39,
+            39,
+            64
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 0,
+            "kind": "WRITE",
+            "raw": [
+              14,
+              79,
+              182,
+              51,
+              125
+            ],
+            "reads": [
+              [
+                79,
+                18
+              ],
+              [
+                62,
+                79
+              ],
+              [
+                51,
+                58
+              ]
+            ],
+            "target": 5,
+            "value": 55,
+            "window": 25,
+            "word": [
+              2,
+              79,
+              62,
+              51,
+              5
+            ]
+          }
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          0,
+          6,
+          5
+        ],
+        "tick": 209536
+      },
+      "209553:write:0:6:23:39:64": {
+        "actors": [
+          [
+            0,
+            6
+          ]
+        ],
+        "actual": 43,
+        "alternative": 208,
+        "kind": "write",
+        "parents": [
+          [
+            209480,
+            "write",
+            1,
+            7,
+            15,
+            39,
+            64
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 0,
+            "kind": "WRITE",
+            "raw": [
+              206,
+              35,
+              55,
+              54,
+              23
+            ],
+            "reads": [
+              [
+                35,
+                93
+              ],
+              [
+                55,
+                50
+              ],
+              [
+                54,
+                211
+              ]
+            ],
+            "target": 23,
+            "value": 43,
+            "window": 0,
+            "word": [
+              2,
+              35,
+              55,
+              54,
+              23
+            ]
+          }
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          0,
+          6,
+          23
+        ],
+        "tick": 209553
+      },
+      "209554:write:1:7:23:39:64": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 2,
+        "alternative": 131,
+        "kind": "write",
+        "parents": [
+          [
+            209553,
+            "write",
+            0,
+            6,
+            23,
+            39,
+            64
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 1,
+            "kind": "WRITE",
+            "raw": [
+              0,
+              0,
+              220,
+              23,
+              183
+            ],
+            "reads": [
+              [
+                0,
+                131
+              ],
+              [
+                23,
+                43
+              ]
+            ],
+            "target": 63,
+            "value": 2,
+            "window": 0,
+            "word": [
+              0,
+              0,
+              100,
+              23,
+              63
+            ]
+          }
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          1,
+          7,
+          23
+        ],
+        "tick": 209554
+      },
+      "209561:write:0:6:23:39:64": {
+        "actors": [
+          [
+            0,
+            6
+          ]
+        ],
+        "actual": 127,
+        "alternative": 173,
+        "kind": "write",
+        "parents": [
+          [
+            209480,
+            "write",
+            1,
+            7,
+            15,
+            39,
+            64
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 0,
+            "kind": "WRITE",
+            "raw": [
+              55,
+              45,
+              55,
+              54,
+              23
+            ],
+            "reads": [
+              [
+                45,
+                77
+              ],
+              [
+                55,
+                50
+              ],
+              [
+                54,
+                211
+              ]
+            ],
+            "target": 23,
+            "value": 127,
+            "window": 0,
+            "word": [
+              1,
+              45,
+              55,
+              54,
+              23
+            ]
+          }
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          0,
+          6,
+          23
+        ],
+        "tick": 209561
+      },
+      "209566:write:2:8:23:39:64": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 1,
+        "alternative": 105,
+        "kind": "write",
+        "parents": [
+          [
+            209554,
+            "write",
+            1,
+            7,
+            23,
+            39,
+            64
+          ],
+          [
+            209561,
+            "write",
+            0,
+            6,
+            23,
+            39,
+            64
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 1,
+            "kind": "WRITE",
+            "raw": [
+              236,
+              128,
+              223,
+              23,
+              183
+            ],
+            "reads": [
+              [
+                48,
+                194
+              ],
+              [
+                23,
+                127
+              ],
+              [
+                63,
+                2
+              ]
+            ],
+            "target": 103,
+            "value": 1,
+            "window": 0,
+            "word": [
+              1,
+              48,
+              23,
+              63,
+              103
+            ]
+          }
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          2,
+          8,
+          23
+        ],
+        "tick": 209566
+      },
+      "209574:write:2:8:19:39:64": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 55,
+        "alternative": 43,
+        "kind": "write",
+        "parents": [
+          [
+            209536,
+            "write",
+            0,
+            6,
+            5,
+            39,
+            64
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 1,
+            "kind": "WRITE",
+            "raw": [
+              234,
+              125,
+              94,
+              139,
+              219
+            ],
+            "reads": [
+              [
+                5,
+                55
+              ],
+              [
+                19,
+                149
+              ]
+            ],
+            "target": 99,
+            "value": 55,
+            "window": 35,
+            "word": [
+              0,
+              5,
+              94,
+              19,
+              99
+            ]
+          }
+        ],
+        "root": [
+          39,
+          64
+        ],
+        "target": [
+          2,
+          8,
+          19
+        ],
+        "tick": 209574
+      }
+    }
+  },
+  "native_calls": 0,
+  "natural": {
+    "arm": "natural",
+    "boundary": "Only actual versioned effective writes; tracked alternatives propagated simultaneously for same root into actual accepted read sets, conditional on read addresses, word/eligibility/arbitration and nontracked values; no historical counterfactual guarantee. No labels constructed from values that are no longer exact versions. INPUT/GATE effective changes clear label. Failed propagation not absence of every possible bridge.",
+    "direct_root_own_use_examples": [
+      {
+        "actual": 0,
+        "alternative": 2,
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          0,
+          6,
+          9
+        ],
+        "tick": 209385
+      },
+      {
+        "actual": 5,
+        "alternative": 7,
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          0,
+          6,
+          18
+        ],
+        "tick": 209446
+      }
+    ],
+    "label_timeline": [
+      {
+        "live_fields": 6,
+        "root_field_pairs": 7,
+        "tick": 209384
+      },
+      {
+        "live_fields": 5,
+        "root_field_pairs": 5,
+        "tick": 209409
+      },
+      {
+        "live_fields": 0,
+        "root_field_pairs": 0,
+        "tick": 209964
+      },
+      {
+        "live_fields": 0,
+        "root_field_pairs": 0,
+        "tick": 213656
+      }
+    ],
+    "last_alive": {
+      "(2, 9)": {
+        "fields": 1,
+        "tick": 209384
+      },
+      "(28, 27)": {
+        "fields": 1,
+        "tick": 209397
+      },
+      "(29, 1)": {
+        "fields": 1,
+        "tick": 209385
+      },
+      "(31, 1)": {
+        "fields": 1,
+        "tick": 209393
+      },
+      "(35, 2)": {
+        "fields": 1,
+        "tick": 209545
+      },
+      "(38, 105)": {
+        "fields": 1,
+        "tick": 209384
+      },
+      "(38, 79)": {
+        "fields": 1,
+        "tick": 209384
+      }
+    },
+    "last_propagation": {
+      "(28, 27)": {
+        "actual": 0,
+        "alternative": 14,
+        "target": [
+          0,
+          6,
+          19
+        ],
+        "tick": 209385
+      },
+      "(31, 1)": {
+        "actual": 29,
+        "alternative": 28,
+        "target": [
+          1,
+          7,
+          2
+        ],
+        "tick": 209385
+      },
+      "(35, 2)": {
+        "actual": 11,
+        "alternative": 87,
+        "target": [
+          1,
+          7,
+          26
+        ],
+        "tick": 209529
+      }
+    },
+    "metrics": {
+      "propagated_effective_target_root_pairs": 87
+    },
+    "native_calls": 0,
+    "own_production_by_root": {
+      "(35, 2)": 12
+    },
+    "pending_candidates": [
+      {
+        "actual": 154,
+        "alternative": 149,
+        "final_birth_value": 58,
+        "first_overwrite": {
+          "actual": 0,
+          "before": 154,
+          "proposals": [
+            {
+              "actor": 1,
+              "kind": "WRITE",
+              "raw": [
+                216,
+                65,
+                198,
+                41,
+                212
+              ],
+              "reads": [
+                [
+                  65,
+                  0
+                ],
+                [
+                  41,
+                  10
+                ]
+              ],
+              "target": 92,
+              "value": 0,
+              "window": 15,
+              "word": [
+                0,
+                65,
+                78,
+                41,
+                92
+              ]
+            }
+          ],
+          "tick": 209465
+        },
+        "node": [
+          209421,
+          "write",
+          2,
+          8,
+          12,
+          35,
+          2
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          2,
+          8,
+          12
+        ],
+        "tick": 209421
+      },
+      {
+        "actual": 52,
+        "alternative": 51,
+        "final_birth_value": 44,
+        "first_overwrite": {
+          "actual": 14,
+          "before": 52,
+          "proposals": [
+            {
+              "actor": 1,
+              "kind": "WRITE",
+              "raw": [
+                186,
+                180,
+                2,
+                55,
+                94
+              ],
+              "reads": [
+                [
+                  60,
+                  125
+                ],
+                [
+                  55,
+                  111
+                ]
+              ],
+              "target": 94,
+              "value": 14,
+              "window": 25,
+              "word": [
+                0,
+                60,
+                2,
+                55,
+                94
+              ]
+            }
+          ],
+          "tick": 209546
+        },
+        "node": [
+          209432,
+          "write",
+          2,
+          8,
+          14,
+          35,
+          2
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          2,
+          8,
+          14
+        ],
+        "tick": 209432
+      },
+      {
+        "actual": 60,
+        "alternative": 109,
+        "final_birth_value": 174,
+        "first_overwrite": {
+          "actual": 120,
+          "before": 60,
+          "proposals": [
+            {
+              "actor": 1,
+              "kind": "WRITE",
+              "raw": [
+                92,
+                182,
+                16,
+                76,
+                82
+              ],
+              "reads": [
+                [
+                  62,
+                  214
+                ],
+                [
+                  16,
+                  94
+                ],
+                [
+                  76,
+                  166
+                ]
+              ],
+              "target": 82,
+              "value": 120,
+              "window": 30,
+              "word": [
+                2,
+                62,
+                16,
+                76,
+                82
+              ]
+            }
+          ],
+          "tick": 209525
+        },
+        "node": [
+          209523,
+          "write",
+          2,
+          8,
+          2,
+          35,
+          2
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          2,
+          8,
+          2
+        ],
+        "tick": 209523
+      }
+    ],
+    "root_count": 7,
+    "root_fields": [
+      2,
+      28,
+      29,
+      31,
+      35,
+      38
+    ],
+    "root_own_sensitive_consumptions": {
+      "(35, 2)": 2
+    },
+    "second_allocation_tick": 209409,
+    "second_birth_bridges": [],
+    "second_birth_fields": [],
+    "second_birth_own_sensitive_consumptions": [],
+    "witness_dag": {
+      "209384:birth1:1:7:35:35:2": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 0,
+        "alternative": 2,
+        "kind": "birth1",
+        "parents": [],
+        "proposals": [],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          1,
+          7,
+          35
+        ],
+        "tick": 209384
+      },
+      "209390:write:1:7:12:35:2": {
+        "actors": [
+          [
+            0,
+            6
+          ]
+        ],
+        "actual": 54,
+        "alternative": 0,
+        "kind": "write",
+        "parents": [
+          [
+            209384,
+            "birth1",
+            1,
+            7,
+            35,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 0,
+            "kind": "WRITE",
+            "raw": [
+              6,
+              127,
+              241,
+              75,
+              172
+            ],
+            "reads": [
+              [
+                7,
+                54
+              ],
+              [
+                75,
+                0
+              ]
+            ],
+            "target": 52,
+            "value": 54,
+            "window": 20,
+            "word": [
+              0,
+              7,
+              1,
+              75,
+              52
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          1,
+          7,
+          12
+        ],
+        "tick": 209390
+      },
+      "209391:write:0:6:28:35:2": {
+        "actors": [
+          [
+            0,
+            6
+          ]
+        ],
+        "actual": 19,
+        "alternative": 100,
+        "kind": "write",
+        "parents": [
+          [
+            209390,
+            "write",
+            1,
+            7,
+            12,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 0,
+            "kind": "WRITE",
+            "raw": [
+              237,
+              12,
+              144,
+              52,
+              148
+            ],
+            "reads": [
+              [
+                12,
+                29
+              ],
+              [
+                24,
+                172
+              ],
+              [
+                52,
+                54
+              ]
+            ],
+            "target": 28,
+            "value": 19,
+            "window": 0,
+            "word": [
+              2,
+              12,
+              24,
+              52,
+              28
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          0,
+          6,
+          28
+        ],
+        "tick": 209391
+      },
+      "209395:write:1:7:12:35:2": {
+        "actors": [
+          [
+            0,
+            6
+          ]
+        ],
+        "actual": 82,
+        "alternative": 0,
+        "kind": "write",
+        "parents": [
+          [
+            209384,
+            "birth1",
+            1,
+            7,
+            35,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 0,
+            "kind": "WRITE",
+            "raw": [
+              6,
+              127,
+              241,
+              75,
+              172
+            ],
+            "reads": [
+              [
+                7,
+                82
+              ],
+              [
+                75,
+                0
+              ]
+            ],
+            "target": 52,
+            "value": 82,
+            "window": 20,
+            "word": [
+              0,
+              7,
+              1,
+              75,
+              52
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          1,
+          7,
+          12
+        ],
+        "tick": 209395
+      },
+      "209395:write:1:7:30:35:2": {
+        "actors": [
+          [
+            0,
+            6
+          ]
+        ],
+        "actual": 161,
+        "alternative": 1,
+        "kind": "write",
+        "parents": [
+          [
+            209384,
+            "birth1",
+            1,
+            7,
+            35,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 0,
+            "kind": "WRITE",
+            "raw": [
+              0,
+              116,
+              92,
+              195,
+              190
+            ],
+            "reads": [
+              [
+                116,
+                161
+              ],
+              [
+                75,
+                0
+              ]
+            ],
+            "target": 70,
+            "value": 161,
+            "window": 0,
+            "word": [
+              0,
+              116,
+              92,
+              75,
+              70
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          1,
+          7,
+          30
+        ],
+        "tick": 209395
+      },
+      "209397:write:1:7:24:35:2": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 13,
+        "alternative": 8,
+        "kind": "write",
+        "parents": [
+          [
+            209395,
+            "write",
+            1,
+            7,
+            12,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 1,
+            "kind": "WRITE",
+            "raw": [
+              62,
+              31,
+              52,
+              12,
+              64
+            ],
+            "reads": [
+              [
+                31,
+                8
+              ],
+              [
+                52,
+                82
+              ],
+              [
+                12,
+                29
+              ]
+            ],
+            "target": 64,
+            "value": 13,
+            "window": 15,
+            "word": [
+              2,
+              31,
+              52,
+              12,
+              64
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          1,
+          7,
+          24
+        ],
+        "tick": 209397
+      },
+      "209421:write:2:8:12:35:2": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 154,
+        "alternative": 149,
+        "kind": "write",
+        "parents": [
+          [
+            209397,
+            "write",
+            1,
+            7,
+            24,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 1,
+            "kind": "WRITE",
+            "raw": [
+              85,
+              163,
+              184,
+              132,
+              92
+            ],
+            "reads": [
+              [
+                43,
+                141
+              ],
+              [
+                64,
+                13
+              ],
+              [
+                12,
+                174
+              ]
+            ],
+            "target": 92,
+            "value": 154,
+            "window": 5,
+            "word": [
+              1,
+              43,
+              64,
+              12,
+              92
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          2,
+          8,
+          12
+        ],
+        "tick": 209421
+      },
+      "209432:write:2:8:14:35:2": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 52,
+        "alternative": 51,
+        "kind": "write",
+        "parents": [
+          [
+            209395,
+            "write",
+            1,
+            7,
+            30,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 1,
+            "kind": "WRITE",
+            "raw": [
+              176,
+              177,
+              190,
+              38,
+              214
+            ],
+            "reads": [
+              [
+                57,
+                52
+              ],
+              [
+                70,
+                161
+              ],
+              [
+                38,
+                161
+              ]
+            ],
+            "target": 94,
+            "value": 52,
+            "window": 10,
+            "word": [
+              2,
+              57,
+              70,
+              38,
+              94
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          2,
+          8,
+          14
+        ],
+        "tick": 209432
+      },
+      "209481:write:1:7:35:35:2": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 11,
+        "alternative": 87,
+        "kind": "write",
+        "parents": [
+          [
+            209391,
+            "write",
+            0,
+            6,
+            28,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 1,
+            "kind": "WRITE",
+            "raw": [
+              139,
+              29,
+              189,
+              148,
+              195
+            ],
+            "reads": [
+              [
+                29,
+                2
+              ],
+              [
+                69,
+                85
+              ],
+              [
+                28,
+                19
+              ]
+            ],
+            "target": 75,
+            "value": 11,
+            "window": 20,
+            "word": [
+              1,
+              29,
+              69,
+              28,
+              75
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          1,
+          7,
+          35
+        ],
+        "tick": 209481
+      },
+      "209523:write:2:8:2:35:2": {
+        "actors": [
+          [
+            1,
+            7
+          ]
+        ],
+        "actual": 60,
+        "alternative": 109,
+        "kind": "write",
+        "parents": [
+          [
+            209481,
+            "write",
+            1,
+            7,
+            35,
+            35,
+            2
+          ]
+        ],
+        "proposals": [
+          {
+            "actor": 1,
+            "kind": "WRITE",
+            "raw": [
+              20,
+              71,
+              75,
+              60,
+              82
+            ],
+            "reads": [
+              [
+                71,
+                71
+              ],
+              [
+                75,
+                11
+              ],
+              [
+                60,
+                125
+              ]
+            ],
+            "target": 82,
+            "value": 60,
+            "window": 30,
+            "word": [
+              2,
+              71,
+              75,
+              60,
+              82
+            ]
+          }
+        ],
+        "root": [
+          35,
+          2
+        ],
+        "target": [
+          2,
+          8,
+          2
+        ],
+        "tick": 209523
+      }
+    }
+  },
+  "status": "POSTBIRTH_TO_NEXT_BIRTH_EXACT_VERSION_CONDITIONAL_BRIDGE"
+}

@@ -43,3 +43,8 @@
 [裁决](material_algebra/open_system/relocatable/RESULT_G18_JOINT_FACTORIAL.md)，[四臂证据](material_algebra/open_system/relocatable/g18_joint_factorial_15/comparison.json)，[原件](material_algebra/open_system/relocatable/g18_joint_factorial_15/pair_result.json)，ae992e31回读30/30。750/750新反事实，事实已有250，独立实现1000拍全复算；首2/0/26/24实测，同精确第一联合产物出生及自身消费事实1、三个替代0，四臂全有实际出生/加工。共同窗口223/139/133/156有效目标，不是功能能力排行；B改另一词，不能归因整链唯一媒介。事实产物324310 field0=5下一拍有效读出两次又被覆盖，条件标签324312起消失，至327862为0；非持久机制身份。自然原端点52eee09c不动。
 
 [下一种子](material_algebra/open_system/relocatable/g18_joint_factorial_15/next_g18_carry_fresh_turnover_seed.json)：32个G18终点真实独占版本经91行原账本核验（10自持/13 G17a/9 G17b；非324310链）。同一固定物理和第5周期原料[53910:62235]从327862至336187，8325拍，跨G17a331141/G17b332091释放。预声明旧G18确切/保守条件继承贡献与退出后另一写者新贡献分别敏感并共同进入新后代真实有效产物，精确保持至出生且后代有效消费；新源单独再生不升级。未授权未执行；禁止重复局部字段干预、自动扩大窗口。Stage9/10不晋升。
+
+
+## 2027-01-02 · 科研考古纠偏
+
+[历史考古及具体构造断裂](ARCHAEOLOGY_G18_AND_CONSTRUCTION_DRIFT.md)。G14同候选四臂及双材料产物出生消费、29根两旧体退出已做；U1真实生成器因果及角色替换已有强边界。G18仅fresh不同独占写者的精确新见证，不晋升阶段。自然relative_kernel没有机器可读旧版本接口，初始M1R参考版本表则非完整自然整机；版本与功能身份非同义。撤回8325自然续算建议（种子不删除、未授权未运行），保持原327862。下一方向直接继承有效整机能力，构造有限可读材料/普通关系及新旧真实生产组织并存、消费与再次形成的实际机制，不作重复局部反事实/刷代/治理修补；无新增原生预算或物理改动。

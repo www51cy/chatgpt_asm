@@ -12,6 +12,9 @@
 <!-- CURRENT_STATE_BEGIN -->
 <!-- CURRENT_MAP_NODE: S01 -->
 
+**2027-01-02 A · S01 历史考古纠偏：重复验收不能代替机器构造。** [考古报告](artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/ARCHAEOLOGY_G18_AND_CONSTRUCTION_DRIFT.md)。同固定M1R G14已有双源四臂/出生/消费、两旧体退出及29根续算；U1 §181/182/183/201–203/209–210/217–220等已有更强生成/生产因果与保持反证。G18保留严格fresh双独占写者的窄新证据，非科学阶梯推进；324312消失仅field0根，不是所有首联合产物条件传播。U1H19真实可读版本/读者可达性缺口与M1R架构对照：自然relative_kernel完整状态只有当期材料，旧版记录仅观察；不能证明所有功能不可保持，但初始版本可读及旧新真实生产共存构造义务仍未闭合。撤回8325拍自然续算默认建议，旧种子保留、无执行/预算；转向实际整机继承性构造（普通材料内生可达生产关系、有限保持、资源与新旧功能共同生产及再次生成），不是科学STOP或新门禁。冻结候选及自然327862不动，Stage9/10未证。
+
+
 **2027-01-02 A · S01/M1R G18四臂实测双源具体链因果阳性，但短时条件传播消失；转向旧贡献与新贡献共同交付。** [裁决](artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/relocatable/RESULT_G18_JOINT_FACTORIAL.md) · [原件](artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/relocatable/g18_joint_factorial_15/pair_result.json) · [四臂复算](artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/relocatable/g18_joint_factorial_15/comparison.json) · [事实产物后续](artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/relocatable/g18_joint_factorial_15/g18_consumed_output_tail.json) · [新种子](artifacts/S01_M1R_WHOLE_MACHINE_ASSET_SYNTHESIS_AND_RECONSTRUCTIVE_CONSTRUCTION/material_algebra/open_system/relocatable/g18_joint_factorial_15/next_g18_carry_fresh_turnover_seed.json)。三个反事实同切324122各250至324372，750/750，事实不重跑，4臂1000逐拍独立实现复算，原件ae992e31回读30/30；首输出2/0/26/24，事实保持至出生并自身消费1，三替代覆盖且同链消费0，四臂均出生与生产；共同窗有效目标223/139/133/156，非机制必要性或功能等级。事实324310自身产物次拍再生产两目标，条件标签324312起0，未证明持久机制。自然327862完整保留，下一种子已核验32个终点G18独占版本（非该消失链），拟8325拍至336187跨两G17期限，检验既有贡献与新贡献同一后代实际有效共同生产及消费，未授权未执行。Stage9/10未证，冻结物理不变。
 
 

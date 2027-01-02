@@ -1,0 +1,58 @@
+{
+  "checks": {
+    "both_derived": {
+      "birth_field24": 159,
+      "effective_first_write": true,
+      "intervening_effective_overwrites": []
+    },
+    "factual": {
+      "birth_field24": 1,
+      "effective_first_write": true,
+      "intervening_effective_overwrites": []
+    },
+    "root17_derived_only": {
+      "birth_field24": 0,
+      "effective_first_write": false,
+      "intervening_effective_overwrites": []
+    },
+    "root4_derived_only": {
+      "birth_field24": 172,
+      "effective_first_write": true,
+      "intervening_effective_overwrites": []
+    }
+  },
+  "child_only_difference": 24,
+  "factual_vs_root17_complete_state_field_differences": [
+    {
+      "alternative": 0,
+      "factual": 1,
+      "field": 24,
+      "handle": [
+        0,
+        7
+      ]
+    },
+    {
+      "alternative": 22,
+      "factual": 23,
+      "field": 7,
+      "handle": [
+        1,
+        7
+      ]
+    },
+    {
+      "alternative": 7,
+      "factual": 8,
+      "field": 11,
+      "handle": [
+        1,
+        7
+      ]
+    }
+  ],
+  "factual_vs_root17_same_birth_tick": 243556,
+  "native_calls": 0,
+  "other_state_equal": false,
+  "status": "EXACT_FIRST_OUTPUT_PRESERVED_THROUGH_BIRTH"
+}

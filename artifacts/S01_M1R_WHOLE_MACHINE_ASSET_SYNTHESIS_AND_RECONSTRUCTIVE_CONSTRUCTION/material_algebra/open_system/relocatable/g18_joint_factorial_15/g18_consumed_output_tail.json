@@ -1,0 +1,638 @@
+{
+  "boundary": "Only actual exact operand and word reads; conditional arithmetic propagation with fixed actual operations and other input values, no complete alternative trajectory. Absence under conservative trace is not absence of all historical causal effect.",
+  "checked_rows": 3553,
+  "conditional_dag": {
+    "324310:0:9:0:7": {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            20,
+            10,
+            1,
+            13,
+            0
+          ],
+          "reads": [
+            [
+              10,
+              20
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "target": 0,
+          "value": 5,
+          "window": 10,
+          "word": [
+            2,
+            10,
+            1,
+            13,
+            0
+          ]
+        }
+      ],
+      "actual": 5,
+      "alternative": 7,
+      "parents": [],
+      "target": [
+        0,
+        9,
+        0
+      ],
+      "tick": 324310
+    },
+    "324310:0:9:0:9": {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            20,
+            10,
+            1,
+            13,
+            0
+          ],
+          "reads": [
+            [
+              10,
+              20
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "target": 0,
+          "value": 5,
+          "window": 10,
+          "word": [
+            2,
+            10,
+            1,
+            13,
+            0
+          ]
+        }
+      ],
+      "actual": 5,
+      "alternative": 9,
+      "parents": [],
+      "target": [
+        0,
+        9,
+        0
+      ],
+      "tick": 324310
+    },
+    "324311:0:9:12:7": {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            169,
+            0,
+            2,
+            37,
+            12
+          ],
+          "reads": [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              239
+            ],
+            [
+              37,
+              26
+            ]
+          ],
+          "target": 12,
+          "value": 10,
+          "window": 15,
+          "word": [
+            1,
+            0,
+            2,
+            37,
+            12
+          ]
+        }
+      ],
+      "actual": 10,
+      "alternative": 12,
+      "parents": [
+        [
+          324310,
+          0,
+          9,
+          0,
+          7
+        ]
+      ],
+      "target": [
+        0,
+        9,
+        12
+      ],
+      "tick": 324311
+    },
+    "324311:0:9:12:9": {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            169,
+            0,
+            2,
+            37,
+            12
+          ],
+          "reads": [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              239
+            ],
+            [
+              37,
+              26
+            ]
+          ],
+          "target": 12,
+          "value": 10,
+          "window": 15,
+          "word": [
+            1,
+            0,
+            2,
+            37,
+            12
+          ]
+        }
+      ],
+      "actual": 10,
+      "alternative": 14,
+      "parents": [
+        [
+          324310,
+          0,
+          9,
+          0,
+          9
+        ]
+      ],
+      "target": [
+        0,
+        9,
+        12
+      ],
+      "tick": 324311
+    },
+    "324311:0:9:9:7": {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            0,
+            26,
+            28,
+            9
+          ],
+          "reads": [
+            [
+              0,
+              5
+            ],
+            [
+              26,
+              225
+            ],
+            [
+              28,
+              226
+            ]
+          ],
+          "target": 9,
+          "value": 4,
+          "window": 35,
+          "word": [
+            1,
+            0,
+            26,
+            28,
+            9
+          ]
+        }
+      ],
+      "actual": 4,
+      "alternative": 6,
+      "parents": [
+        [
+          324310,
+          0,
+          9,
+          0,
+          7
+        ]
+      ],
+      "target": [
+        0,
+        9,
+        9
+      ],
+      "tick": 324311
+    },
+    "324311:0:9:9:9": {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            0,
+            26,
+            28,
+            9
+          ],
+          "reads": [
+            [
+              0,
+              5
+            ],
+            [
+              26,
+              225
+            ],
+            [
+              28,
+              226
+            ]
+          ],
+          "target": 9,
+          "value": 4,
+          "window": 35,
+          "word": [
+            1,
+            0,
+            26,
+            28,
+            9
+          ]
+        }
+      ],
+      "actual": 4,
+      "alternative": 8,
+      "parents": [
+        [
+          324310,
+          0,
+          9,
+          0,
+          9
+        ]
+      ],
+      "target": [
+        0,
+        9,
+        9
+      ],
+      "tick": 324311
+    }
+  },
+  "conditional_stats": {
+    "conditional_target_root_pairs": 4
+  },
+  "conditional_terminal": [],
+  "direct_reads": [
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            0,
+            26,
+            28,
+            9
+          ],
+          "reads": [
+            [
+              0,
+              5
+            ],
+            [
+              26,
+              225
+            ],
+            [
+              28,
+              226
+            ]
+          ],
+          "target": 9,
+          "value": 4,
+          "window": 35,
+          "word": [
+            1,
+            0,
+            26,
+            28,
+            9
+          ]
+        }
+      ],
+      "actual": 4,
+      "target": [
+        0,
+        9,
+        9
+      ],
+      "tick": 324311
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            169,
+            0,
+            2,
+            37,
+            12
+          ],
+          "reads": [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              239
+            ],
+            [
+              37,
+              26
+            ]
+          ],
+          "target": 12,
+          "value": 10,
+          "window": 15,
+          "word": [
+            1,
+            0,
+            2,
+            37,
+            12
+          ]
+        }
+      ],
+      "actual": 10,
+      "target": [
+        0,
+        9,
+        12
+      ],
+      "tick": 324311
+    }
+  ],
+  "direct_word_uses": [],
+  "end": 327862,
+  "first_overwrite": {
+    "phase": "write",
+    "record": {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            20,
+            10,
+            13,
+            13,
+            0
+          ],
+          "reads": [
+            [
+              10,
+              20
+            ],
+            [
+              13,
+              13
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "target": 0,
+          "value": 7,
+          "window": 10,
+          "word": [
+            2,
+            10,
+            13,
+            13,
+            0
+          ]
+        }
+      ],
+      "before": 5,
+      "target": [
+        0,
+        9,
+        0
+      ],
+      "value": 7
+    },
+    "tick": 324311
+  },
+  "last_signal": {
+    "7": 324311,
+    "9": 324311
+  },
+  "native_calls": 0,
+  "raw_tail_sha256": "fa2760f6269d5d8cfec100ca6a79fef74708d899d6a5c010869bf6bbf3da02c5",
+  "root": {
+    "accepted": [
+      {
+        "actor": 0,
+        "identity": [
+          0,
+          9
+        ],
+        "kind": "WRITE",
+        "raw": [
+          20,
+          10,
+          1,
+          13,
+          0
+        ],
+        "reads": [
+          [
+            10,
+            20
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            13,
+            13
+          ]
+        ],
+        "target": 0,
+        "value": 5,
+        "window": 10,
+        "word": [
+          2,
+          10,
+          1,
+          13,
+          0
+        ]
+      }
+    ],
+    "actual": 5,
+    "alt_a": 7,
+    "alt_b": 7,
+    "alt_both": 9,
+    "dual_sensitive": true,
+    "pair_id": 13,
+    "source": [
+      0,
+      9,
+      1
+    ],
+    "source_version": {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            86,
+            91,
+            38,
+            45,
+            1
+          ],
+          "reads": [
+            [
+              91,
+              177
+            ],
+            [
+              38,
+              43
+            ],
+            [
+              45,
+              3
+            ]
+          ],
+          "target": 1,
+          "value": 2,
+          "window": 30,
+          "word": [
+            2,
+            91,
+            38,
+            45,
+            1
+          ]
+        }
+      ],
+      "before": 207,
+      "target": [
+        0,
+        9,
+        1
+      ],
+      "tick": 324123,
+      "value": 2,
+      "writers": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    "target": [
+      0,
+      9,
+      0
+    ],
+    "tick": 324310
+  },
+  "start": 324310,
+  "status": "FACTUAL_TAIL_CONDITIONAL_OUTPUT_SIGNAL_AUDITED",
+  "terminal_sha256": "52eee09c18d1356379d745322e96aeccc1b64cffbc55fb3e642ba98ae37ac27f"
+}

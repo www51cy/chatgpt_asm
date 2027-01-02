@@ -36,3 +36,10 @@
 [完整裁决](material_algebra/open_system/relocatable/RESULT_G18_JOINT_SOURCE_NATURAL.md)。原自然端点327862，32372/32372一次性预算已消费，原始账本独立实现全复算；固定物理不改，原件fbbe7fb8回读27/27。预声明主要验收阳性：G16退出323766，G17b新写G17a field5、G17a新写待生field38，共同参与324123真实写待生field1=2；此精确版本324308出生，324310被G18真实使用输出field0=5。27新双源敏感记录、3最终出生字段、1实际自身消费；此前两窗相同标准0。尚非两个独立机制或Stage9/10。
 
 [下一精确四臂种子](material_algebra/open_system/relocatable/g18_joint_source_natural_14/next_g18_joint_factorial_seed.json)：共同切点324122，事实250拍存在，三个新臂只恢复A=待生field38 43→9、B=G17a field5 3→36、两者同时，各250至324372，最大750；B亦改活动译码，追真实因果轨迹而非条件算术预测，保留自然主线327862。未授权未执行；不另刷自然、无重跑。实际检验联合交付是否真正影响后代自产与后续有效加工。
+
+
+## 2027-01-02 · G18真实四臂联合交付因果和输出消失
+
+[裁决](material_algebra/open_system/relocatable/RESULT_G18_JOINT_FACTORIAL.md)，[四臂证据](material_algebra/open_system/relocatable/g18_joint_factorial_15/comparison.json)，[原件](material_algebra/open_system/relocatable/g18_joint_factorial_15/pair_result.json)，ae992e31回读30/30。750/750新反事实，事实已有250，独立实现1000拍全复算；首2/0/26/24实测，同精确第一联合产物出生及自身消费事实1、三个替代0，四臂全有实际出生/加工。共同窗口223/139/133/156有效目标，不是功能能力排行；B改另一词，不能归因整链唯一媒介。事实产物324310 field0=5下一拍有效读出两次又被覆盖，条件标签324312起消失，至327862为0；非持久机制身份。自然原端点52eee09c不动。
+
+[下一种子](material_algebra/open_system/relocatable/g18_joint_factorial_15/next_g18_carry_fresh_turnover_seed.json)：32个G18终点真实独占版本经91行原账本核验（10自持/13 G17a/9 G17b；非324310链）。同一固定物理和第5周期原料[53910:62235]从327862至336187，8325拍，跨G17a331141/G17b332091释放。预声明旧G18确切/保守条件继承贡献与退出后另一写者新贡献分别敏感并共同进入新后代真实有效产物，精确保持至出生且后代有效消费；新源单独再生不升级。未授权未执行；禁止重复局部字段干预、自动扩大窗口。Stage9/10不晋升。

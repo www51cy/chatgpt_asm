@@ -1,0 +1,3703 @@
+{
+  "arms": "natural only; preserve all counterfactual arms",
+  "authorized": false,
+  "baseline": {
+    "G16": {
+      "final_fields": 1,
+      "fresh_final_fields": 1,
+      "fresh_own_consumers": 0,
+      "fresh_pending_pairs": 1,
+      "own_consumers": 0,
+      "pending_pairs": 2
+    },
+    "G17": {
+      "final_fields": 11,
+      "fresh_final_fields": 4,
+      "fresh_own_consumers": 0,
+      "fresh_pending_pairs": 39,
+      "own_consumers": 0,
+      "pending_pairs": 75
+    }
+  },
+  "baseline_evidence_sha256": "27edf0d7e896b77c218cf049d3cf1ba4a5679e3ffce5fcfe7f46c7335d04f9f8",
+  "budget": 32372,
+  "candidate_sha256": "6397adf2654f01716e3ad2f84b9042628f67af4e418ad2d602d5c099bca9fceb",
+  "checkpoint_path": "../g16_double_exit_12/end.json",
+  "checkpoint_sha256": "a8ad4fb28c54c4f183b7f201bc0325db116203769d234167d39ec0711f10ede7",
+  "end_cap": 327862,
+  "exact_sole_producer_versions_alive_at_cut": [
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            138,
+            230,
+            182,
+            86,
+            229
+          ],
+          "reads": [
+            [
+              110,
+              17
+            ],
+            [
+              86,
+              2
+            ]
+          ],
+          "target": 109,
+          "value": 1,
+          "window": 20,
+          "word": [
+            0,
+            110,
+            62,
+            86,
+            109
+          ]
+        }
+      ],
+      "before": 89,
+      "target": [
+        2,
+        10,
+        29
+      ],
+      "tick": 295485,
+      "value": 1
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            42,
+            90,
+            66,
+            179,
+            29
+          ],
+          "reads": [
+            [
+              90,
+              31
+            ],
+            [
+              59,
+              42
+            ]
+          ],
+          "target": 29,
+          "value": 31,
+          "window": 15,
+          "word": [
+            0,
+            90,
+            66,
+            59,
+            29
+          ]
+        }
+      ],
+      "before": 7,
+      "target": [
+        0,
+        8,
+        29
+      ],
+      "tick": 295458,
+      "value": 31
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            97,
+            200,
+            80,
+            184,
+            150
+          ],
+          "reads": [
+            [
+              80,
+              34
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              64,
+              5
+            ]
+          ],
+          "target": 30,
+          "value": 3,
+          "window": 10,
+          "word": [
+            1,
+            80,
+            80,
+            64,
+            30
+          ]
+        }
+      ],
+      "before": 101,
+      "target": [
+        0,
+        8,
+        30
+      ],
+      "tick": 295457,
+      "value": 3
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            44,
+            16,
+            1,
+            2,
+            31
+          ],
+          "reads": [
+            [
+              16,
+              3
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "target": 31,
+          "value": 1,
+          "window": 25,
+          "word": [
+            2,
+            16,
+            1,
+            2,
+            31
+          ]
+        }
+      ],
+      "before": 2,
+      "target": [
+        0,
+        8,
+        31
+      ],
+      "tick": 295490,
+      "value": 1
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            206,
+            237,
+            187,
+            179,
+            189
+          ],
+          "reads": [
+            [
+              117,
+              5
+            ],
+            [
+              67,
+              30
+            ],
+            [
+              59,
+              189
+            ]
+          ],
+          "target": 69,
+          "value": 164,
+          "window": 15,
+          "word": [
+            2,
+            117,
+            67,
+            59,
+            69
+          ]
+        }
+      ],
+      "before": 101,
+      "target": [
+        1,
+        9,
+        29
+      ],
+      "tick": 295468,
+      "value": 164
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            97,
+            47,
+            233,
+            68,
+            231
+          ],
+          "reads": [
+            [
+              47,
+              62
+            ],
+            [
+              113,
+              3
+            ],
+            [
+              68,
+              15
+            ]
+          ],
+          "target": 111,
+          "value": 5,
+          "window": 10,
+          "word": [
+            1,
+            47,
+            113,
+            68,
+            111
+          ]
+        }
+      ],
+      "before": 241,
+      "target": [
+        2,
+        10,
+        31
+      ],
+      "tick": 295460,
+      "value": 5
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            110,
+            0,
+            5,
+            5,
+            110
+          ],
+          "reads": [
+            [
+              0,
+              17
+            ],
+            [
+              5,
+              68
+            ],
+            [
+              5,
+              68
+            ]
+          ],
+          "target": 110,
+          "value": 17,
+          "window": 35,
+          "word": [
+            2,
+            0,
+            5,
+            5,
+            110
+          ]
+        }
+      ],
+      "before": 58,
+      "target": [
+        2,
+        10,
+        30
+      ],
+      "tick": 295462,
+      "value": 17
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            156,
+            2,
+            109,
+            64,
+            233
+          ],
+          "reads": [
+            [
+              2,
+              16
+            ],
+            [
+              64,
+              112
+            ]
+          ],
+          "target": 113,
+          "value": 16,
+          "window": 15,
+          "word": [
+            0,
+            2,
+            109,
+            64,
+            113
+          ]
+        }
+      ],
+      "before": 3,
+      "target": [
+        2,
+        10,
+        33
+      ],
+      "tick": 295488,
+      "value": 16
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            7,
+            107,
+            76,
+            78,
+            72
+          ],
+          "reads": [
+            [
+              107,
+              13
+            ],
+            [
+              76,
+              3
+            ],
+            [
+              78,
+              71
+            ]
+          ],
+          "target": 72,
+          "value": 16,
+          "window": 20,
+          "word": [
+            1,
+            107,
+            76,
+            78,
+            72
+          ]
+        }
+      ],
+      "before": 214,
+      "target": [
+        1,
+        9,
+        32
+      ],
+      "tick": 295469,
+      "value": 16
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            2,
+            0,
+            42,
+            148,
+            32
+          ],
+          "reads": [
+            [
+              0,
+              2
+            ],
+            [
+              42,
+              66
+            ],
+            [
+              28,
+              2
+            ]
+          ],
+          "target": 32,
+          "value": 0,
+          "window": 10,
+          "word": [
+            2,
+            0,
+            42,
+            28,
+            32
+          ]
+        }
+      ],
+      "before": 1,
+      "target": [
+        0,
+        8,
+        32
+      ],
+      "tick": 295473,
+      "value": 0
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            157,
+            74,
+            180,
+            117,
+            108
+          ],
+          "reads": [
+            [
+              74,
+              184
+            ],
+            [
+              60,
+              138
+            ],
+            [
+              117,
+              5
+            ]
+          ],
+          "target": 108,
+          "value": 2,
+          "window": 15,
+          "word": [
+            1,
+            74,
+            60,
+            117,
+            108
+          ]
+        }
+      ],
+      "before": 160,
+      "target": [
+        2,
+        10,
+        28
+      ],
+      "tick": 295485,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            199,
+            222,
+            57,
+            112,
+            153
+          ],
+          "reads": [
+            [
+              102,
+              57
+            ],
+            [
+              57,
+              176
+            ],
+            [
+              112,
+              15
+            ]
+          ],
+          "target": 33,
+          "value": 8,
+          "window": 20,
+          "word": [
+            1,
+            102,
+            57,
+            112,
+            33
+          ]
+        }
+      ],
+      "before": 7,
+      "target": [
+        0,
+        8,
+        33
+      ],
+      "tick": 295484,
+      "value": 8
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            73,
+            179,
+            69,
+            33,
+            73
+          ],
+          "reads": [
+            [
+              59,
+              0
+            ],
+            [
+              69,
+              101
+            ],
+            [
+              33,
+              7
+            ]
+          ],
+          "target": 73,
+          "value": 3,
+          "window": 25,
+          "word": [
+            1,
+            59,
+            69,
+            33,
+            73
+          ]
+        }
+      ],
+      "before": 104,
+      "target": [
+        1,
+        9,
+        33
+      ],
+      "tick": 295431,
+      "value": 3
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            68,
+            8,
+            77,
+            179,
+            197
+          ],
+          "reads": [
+            [
+              8,
+              113
+            ],
+            [
+              77,
+              40
+            ],
+            [
+              59,
+              117
+            ]
+          ],
+          "target": 77,
+          "value": 73,
+          "window": 20,
+          "word": [
+            2,
+            8,
+            77,
+            59,
+            77
+          ]
+        }
+      ],
+      "before": 40,
+      "target": [
+        1,
+        9,
+        37
+      ],
+      "tick": 295489,
+      "value": 73
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            205,
+            82,
+            82,
+            28,
+            116
+          ],
+          "reads": [
+            [
+              82,
+              20
+            ],
+            [
+              82,
+              20
+            ],
+            [
+              28,
+              2
+            ]
+          ],
+          "target": 116,
+          "value": 0,
+          "window": 0,
+          "word": [
+            1,
+            82,
+            82,
+            28,
+            116
+          ]
+        }
+      ],
+      "before": 7,
+      "target": [
+        2,
+        10,
+        36
+      ],
+      "tick": 295445,
+      "value": 0
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            26,
+            43,
+            133,
+            22,
+            38
+          ],
+          "reads": [
+            [
+              43,
+              13
+            ],
+            [
+              13,
+              114
+            ],
+            [
+              22,
+              103
+            ]
+          ],
+          "target": 38,
+          "value": 2,
+          "window": 15,
+          "word": [
+            2,
+            43,
+            13,
+            22,
+            38
+          ]
+        }
+      ],
+      "before": 25,
+      "target": [
+        0,
+        8,
+        38
+      ],
+      "tick": 295474,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            37,
+            215,
+            18,
+            91,
+            78
+          ],
+          "reads": [
+            [
+              95,
+              67
+            ],
+            [
+              18,
+              4
+            ],
+            [
+              91,
+              145
+            ]
+          ],
+          "target": 78,
+          "value": 71,
+          "window": 10,
+          "word": [
+            1,
+            95,
+            18,
+            91,
+            78
+          ]
+        }
+      ],
+      "before": 19,
+      "target": [
+        1,
+        9,
+        38
+      ],
+      "tick": 295432,
+      "value": 71
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            31,
+            187,
+            126,
+            234,
+            76
+          ],
+          "reads": [
+            [
+              67,
+              30
+            ],
+            [
+              6,
+              79
+            ],
+            [
+              114,
+              11
+            ]
+          ],
+          "target": 76,
+          "value": 10,
+          "window": 10,
+          "word": [
+            1,
+            67,
+            6,
+            114,
+            76
+          ]
+        }
+      ],
+      "before": 3,
+      "target": [
+        1,
+        9,
+        36
+      ],
+      "tick": 295474,
+      "value": 10
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            68,
+            1,
+            0,
+            32,
+            28
+          ],
+          "reads": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              32,
+              55
+            ]
+          ],
+          "target": 28,
+          "value": 2,
+          "window": 5,
+          "word": [
+            2,
+            1,
+            0,
+            32,
+            28
+          ]
+        }
+      ],
+      "before": 33,
+      "target": [
+        0,
+        8,
+        28
+      ],
+      "tick": 295444,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            12,
+            5,
+            92,
+            0
+          ],
+          "reads": [
+            [
+              12,
+              99
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              92,
+              193
+            ]
+          ],
+          "target": 0,
+          "value": 101,
+          "window": 0,
+          "word": [
+            1,
+            12,
+            5,
+            92,
+            0
+          ]
+        }
+      ],
+      "before": 1,
+      "target": [
+        0,
+        8,
+        0
+      ],
+      "tick": 295490,
+      "value": 101
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            2,
+            0,
+            2,
+            113,
+            1
+          ],
+          "reads": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              113,
+              16
+            ]
+          ],
+          "target": 1,
+          "value": 12,
+          "window": 5,
+          "word": [
+            2,
+            0,
+            2,
+            113,
+            1
+          ]
+        }
+      ],
+      "before": 0,
+      "target": [
+        0,
+        8,
+        1
+      ],
+      "tick": 295489,
+      "value": 12
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            31,
+            187,
+            126,
+            234,
+            40
+          ],
+          "reads": [
+            [
+              67,
+              30
+            ],
+            [
+              6,
+              79
+            ],
+            [
+              114,
+              11
+            ]
+          ],
+          "target": 40,
+          "value": 10,
+          "window": 10,
+          "word": [
+            1,
+            67,
+            6,
+            114,
+            40
+          ]
+        }
+      ],
+      "before": 51,
+      "target": [
+        1,
+        9,
+        0
+      ],
+      "tick": 295472,
+      "value": 10
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            97,
+            47,
+            99,
+            60,
+            200
+          ],
+          "reads": [
+            [
+              47,
+              62
+            ],
+            [
+              99,
+              223
+            ],
+            [
+              60,
+              220
+            ]
+          ],
+          "target": 80,
+          "value": 65,
+          "window": 10,
+          "word": [
+            1,
+            47,
+            99,
+            60,
+            80
+          ]
+        }
+      ],
+      "before": 34,
+      "target": [
+        2,
+        10,
+        0
+      ],
+      "tick": 295467,
+      "value": 65
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            37,
+            43,
+            80,
+            79
+          ],
+          "reads": [
+            [
+              37,
+              8
+            ],
+            [
+              43,
+              28
+            ],
+            [
+              80,
+              34
+            ]
+          ],
+          "target": 79,
+          "value": 2,
+          "window": 20,
+          "word": [
+            1,
+            37,
+            43,
+            80,
+            79
+          ]
+        }
+      ],
+      "before": 23,
+      "target": [
+        1,
+        9,
+        39
+      ],
+      "tick": 295458,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            31,
+            187,
+            126,
+            117,
+            239
+          ],
+          "reads": [
+            [
+              67,
+              30
+            ],
+            [
+              6,
+              79
+            ],
+            [
+              117,
+              5
+            ]
+          ],
+          "target": 119,
+          "value": 4,
+          "window": 10,
+          "word": [
+            1,
+            67,
+            6,
+            117,
+            119
+          ]
+        }
+      ],
+      "before": 110,
+      "target": [
+        2,
+        10,
+        39
+      ],
+      "tick": 295466,
+      "value": 4
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            13,
+            75,
+            149,
+            84,
+            82
+          ],
+          "reads": [
+            [
+              75,
+              85
+            ],
+            [
+              29,
+              73
+            ],
+            [
+              84,
+              23
+            ]
+          ],
+          "target": 82,
+          "value": 20,
+          "window": 5,
+          "word": [
+            1,
+            75,
+            29,
+            84,
+            82
+          ]
+        }
+      ],
+      "before": 13,
+      "target": [
+        2,
+        10,
+        2
+      ],
+      "tick": 295415,
+      "value": 20
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            182,
+            125,
+            227,
+            51,
+            188
+          ],
+          "reads": [
+            [
+              5,
+              68
+            ],
+            [
+              107,
+              138
+            ],
+            [
+              51,
+              17
+            ]
+          ],
+          "target": 68,
+          "value": 15,
+          "window": 10,
+          "word": [
+            2,
+            5,
+            107,
+            51,
+            68
+          ]
+        }
+      ],
+      "before": 0,
+      "target": [
+        1,
+        9,
+        28
+      ],
+      "tick": 295449,
+      "value": 15
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            92,
+            3,
+            53,
+            153,
+            75
+          ],
+          "reads": [
+            [
+              3,
+              92
+            ],
+            [
+              53,
+              153
+            ],
+            [
+              33,
+              206
+            ]
+          ],
+          "target": 75,
+          "value": 145,
+          "window": 10,
+          "word": [
+            2,
+            3,
+            53,
+            33,
+            75
+          ]
+        }
+      ],
+      "before": 11,
+      "target": [
+        1,
+        9,
+        35
+      ],
+      "tick": 295430,
+      "value": 145
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            18,
+            24,
+            8,
+            2,
+            71
+          ],
+          "reads": [
+            [
+              24,
+              241
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "target": 71,
+          "value": 1,
+          "window": 35,
+          "word": [
+            0,
+            24,
+            8,
+            2,
+            71
+          ]
+        }
+      ],
+      "before": 2,
+      "target": [
+        1,
+        9,
+        31
+      ],
+      "tick": 295490,
+      "value": 1
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            223,
+            219,
+            236,
+            225,
+            163
+          ],
+          "reads": [
+            [
+              99,
+              163
+            ],
+            [
+              116,
+              0
+            ],
+            [
+              105,
+              15
+            ]
+          ],
+          "target": 43,
+          "value": 13,
+          "window": 15,
+          "word": [
+            1,
+            99,
+            116,
+            105,
+            43
+          ]
+        }
+      ],
+      "before": 21,
+      "target": [
+        1,
+        9,
+        3
+      ],
+      "tick": 295470,
+      "value": 13
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            205,
+            205,
+            82,
+            33,
+            161
+          ],
+          "reads": [
+            [
+              85,
+              62
+            ],
+            [
+              82,
+              20
+            ],
+            [
+              33,
+              206
+            ]
+          ],
+          "target": 41,
+          "value": 82,
+          "window": 0,
+          "word": [
+            1,
+            85,
+            82,
+            33,
+            41
+          ]
+        }
+      ],
+      "before": 205,
+      "target": [
+        1,
+        9,
+        1
+      ],
+      "tick": 295421,
+      "value": 82
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            187,
+            125,
+            190,
+            91,
+            194
+          ],
+          "reads": [
+            [
+              5,
+              68
+            ],
+            [
+              70,
+              116
+            ],
+            [
+              91,
+              214
+            ]
+          ],
+          "target": 74,
+          "value": 184,
+          "window": 10,
+          "word": [
+            1,
+            5,
+            70,
+            91,
+            74
+          ]
+        }
+      ],
+      "before": 7,
+      "target": [
+        1,
+        9,
+        34
+      ],
+      "tick": 295451,
+      "value": 184
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            14,
+            98,
+            175,
+            10,
+            35
+          ],
+          "reads": [
+            [
+              98,
+              51
+            ],
+            [
+              55,
+              33
+            ],
+            [
+              10,
+              192
+            ]
+          ],
+          "target": 35,
+          "value": 18,
+          "window": 10,
+          "word": [
+            2,
+            98,
+            55,
+            10,
+            35
+          ]
+        }
+      ],
+      "before": 90,
+      "target": [
+        0,
+        8,
+        35
+      ],
+      "tick": 295448,
+      "value": 18
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            133,
+            77,
+            235,
+            236,
+            37
+          ],
+          "reads": [
+            [
+              77,
+              8
+            ],
+            [
+              115,
+              110
+            ],
+            [
+              116,
+              10
+            ]
+          ],
+          "target": 37,
+          "value": 8,
+          "window": 5,
+          "word": [
+            1,
+            77,
+            115,
+            116,
+            37
+          ]
+        }
+      ],
+      "before": 35,
+      "target": [
+        0,
+        8,
+        37
+      ],
+      "tick": 295423,
+      "value": 8
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            140,
+            110,
+            128,
+            69,
+            39
+          ],
+          "reads": [
+            [
+              110,
+              39
+            ],
+            [
+              8,
+              69
+            ],
+            [
+              69,
+              101
+            ]
+          ],
+          "target": 39,
+          "value": 71,
+          "window": 5,
+          "word": [
+            2,
+            110,
+            8,
+            69,
+            39
+          ]
+        }
+      ],
+      "before": 43,
+      "target": [
+        0,
+        8,
+        39
+      ],
+      "tick": 295424,
+      "value": 71
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            200,
+            192,
+            47,
+            82,
+            34
+          ],
+          "reads": [
+            [
+              72,
+              16
+            ],
+            [
+              47,
+              62
+            ],
+            [
+              82,
+              20
+            ]
+          ],
+          "target": 34,
+          "value": 14,
+          "window": 20,
+          "word": [
+            2,
+            72,
+            47,
+            82,
+            34
+          ]
+        }
+      ],
+      "before": 10,
+      "target": [
+        0,
+        8,
+        34
+      ],
+      "tick": 295484,
+      "value": 14
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            110,
+            0,
+            0,
+            11,
+            4
+          ],
+          "reads": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              11,
+              17
+            ]
+          ],
+          "target": 4,
+          "value": 0,
+          "window": 35,
+          "word": [
+            2,
+            0,
+            0,
+            11,
+            4
+          ]
+        }
+      ],
+      "before": 16,
+      "target": [
+        0,
+        8,
+        4
+      ],
+      "tick": 295489,
+      "value": 0
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            156,
+            3,
+            109,
+            113,
+            126
+          ],
+          "reads": [
+            [
+              3,
+              92
+            ],
+            [
+              113,
+              16
+            ]
+          ],
+          "target": 6,
+          "value": 12,
+          "window": 15,
+          "word": [
+            0,
+            3,
+            109,
+            113,
+            6
+          ]
+        }
+      ],
+      "before": 0,
+      "target": [
+        0,
+        8,
+        6
+      ],
+      "tick": 295490,
+      "value": 12
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            98,
+            144,
+            198,
+            76,
+            45
+          ],
+          "reads": [
+            [
+              24,
+              10
+            ],
+            [
+              78,
+              71
+            ],
+            [
+              76,
+              10
+            ]
+          ],
+          "target": 45,
+          "value": 9,
+          "window": 20,
+          "word": [
+            2,
+            24,
+            78,
+            76,
+            45
+          ]
+        }
+      ],
+      "before": 94,
+      "target": [
+        1,
+        9,
+        5
+      ],
+      "tick": 295477,
+      "value": 9
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            31,
+            37,
+            43,
+            80,
+            86
+          ],
+          "reads": [
+            [
+              37,
+              8
+            ],
+            [
+              43,
+              28
+            ],
+            [
+              80,
+              34
+            ]
+          ],
+          "target": 86,
+          "value": 2,
+          "window": 20,
+          "word": [
+            1,
+            37,
+            43,
+            80,
+            86
+          ]
+        }
+      ],
+      "before": 94,
+      "target": [
+        2,
+        10,
+        6
+      ],
+      "tick": 295456,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            97,
+            47,
+            18,
+            153,
+            70
+          ],
+          "reads": [
+            [
+              47,
+              62
+            ],
+            [
+              18,
+              186
+            ],
+            [
+              33,
+              7
+            ]
+          ],
+          "target": 70,
+          "value": 3,
+          "window": 10,
+          "word": [
+            1,
+            47,
+            18,
+            33,
+            70
+          ]
+        }
+      ],
+      "before": 110,
+      "target": [
+        1,
+        9,
+        30
+      ],
+      "tick": 295464,
+      "value": 3
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            180,
+            205,
+            160,
+            55,
+            127
+          ],
+          "reads": [
+            [
+              85,
+              36
+            ],
+            [
+              55,
+              82
+            ]
+          ],
+          "target": 7,
+          "value": 36,
+          "window": 20,
+          "word": [
+            0,
+            85,
+            40,
+            55,
+            7
+          ]
+        }
+      ],
+      "before": 2,
+      "target": [
+        0,
+        8,
+        7
+      ],
+      "tick": 295489,
+      "value": 36
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            97,
+            47,
+            18,
+            216,
+            156
+          ],
+          "reads": [
+            [
+              47,
+              62
+            ],
+            [
+              18,
+              188
+            ],
+            [
+              96,
+              226
+            ]
+          ],
+          "target": 36,
+          "value": 24,
+          "window": 10,
+          "word": [
+            1,
+            47,
+            18,
+            96,
+            36
+          ]
+        }
+      ],
+      "before": 3,
+      "target": [
+        0,
+        8,
+        36
+      ],
+      "tick": 295463,
+      "value": 24
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            157,
+            235,
+            45,
+            168,
+            204
+          ],
+          "reads": [
+            [
+              115,
+              110
+            ],
+            [
+              45,
+              9
+            ],
+            [
+              48,
+              116
+            ]
+          ],
+          "target": 84,
+          "value": 3,
+          "window": 15,
+          "word": [
+            1,
+            115,
+            45,
+            48,
+            84
+          ]
+        }
+      ],
+      "before": 45,
+      "target": [
+        2,
+        10,
+        4
+      ],
+      "tick": 295478,
+      "value": 3
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            134,
+            217,
+            74,
+            55,
+            112
+          ],
+          "reads": [
+            [
+              97,
+              123
+            ],
+            [
+              74,
+              184
+            ],
+            [
+              55,
+              82
+            ]
+          ],
+          "target": 112,
+          "value": 21,
+          "window": 20,
+          "word": [
+            2,
+            97,
+            74,
+            55,
+            112
+          ]
+        }
+      ],
+      "before": 0,
+      "target": [
+        2,
+        10,
+        32
+      ],
+      "tick": 295488,
+      "value": 21
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            157,
+            38,
+            180,
+            188,
+            46
+          ],
+          "reads": [
+            [
+              38,
+              2
+            ],
+            [
+              60,
+              1
+            ],
+            [
+              68,
+              15
+            ]
+          ],
+          "target": 46,
+          "value": 3,
+          "window": 15,
+          "word": [
+            1,
+            38,
+            60,
+            68,
+            46
+          ]
+        }
+      ],
+      "before": 0,
+      "target": [
+        1,
+        9,
+        6
+      ],
+      "tick": 295481,
+      "value": 3
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            31,
+            187,
+            16,
+            119,
+            205
+          ],
+          "reads": [
+            [
+              67,
+              2
+            ],
+            [
+              16,
+              144
+            ],
+            [
+              119,
+              110
+            ]
+          ],
+          "target": 85,
+          "value": 36,
+          "window": 10,
+          "word": [
+            1,
+            67,
+            16,
+            119,
+            85
+          ]
+        }
+      ],
+      "before": 2,
+      "target": [
+        2,
+        10,
+        5
+      ],
+      "tick": 295460,
+      "value": 36
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            157,
+            32,
+            120,
+            176,
+            114
+          ],
+          "reads": [
+            [
+              32,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              56,
+              137
+            ]
+          ],
+          "target": 114,
+          "value": 2,
+          "window": 15,
+          "word": [
+            1,
+            32,
+            0,
+            56,
+            114
+          ]
+        }
+      ],
+      "before": 11,
+      "target": [
+        2,
+        10,
+        34
+      ],
+      "tick": 295480,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            31,
+            106,
+            11,
+            125,
+            87
+          ],
+          "reads": [
+            [
+              106,
+              20
+            ],
+            [
+              11,
+              146
+            ],
+            [
+              5,
+              68
+            ]
+          ],
+          "target": 87,
+          "value": 30,
+          "window": 10,
+          "word": [
+            1,
+            106,
+            11,
+            5,
+            87
+          ]
+        }
+      ],
+      "before": 60,
+      "target": [
+        2,
+        10,
+        7
+      ],
+      "tick": 295456,
+      "value": 30
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            157,
+            74,
+            123,
+            136,
+            117
+          ],
+          "reads": [
+            [
+              74,
+              184
+            ],
+            [
+              3,
+              92
+            ],
+            [
+              16,
+              2
+            ]
+          ],
+          "target": 117,
+          "value": 0,
+          "window": 15,
+          "word": [
+            1,
+            74,
+            3,
+            16,
+            117
+          ]
+        }
+      ],
+      "before": 5,
+      "target": [
+        2,
+        10,
+        37
+      ],
+      "tick": 295488,
+      "value": 0
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            61,
+            99,
+            152,
+            228,
+            42
+          ],
+          "reads": [
+            [
+              99,
+              171
+            ],
+            [
+              32,
+              55
+            ],
+            [
+              108,
+              160
+            ]
+          ],
+          "target": 42,
+          "value": 66,
+          "window": 15,
+          "word": [
+            1,
+            99,
+            32,
+            108,
+            42
+          ]
+        }
+      ],
+      "before": 82,
+      "target": [
+        1,
+        9,
+        2
+      ],
+      "tick": 295458,
+      "value": 66
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            2,
+            100,
+            5,
+            15,
+            164
+          ],
+          "reads": [
+            [
+              100,
+              50
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              15,
+              156
+            ]
+          ],
+          "target": 44,
+          "value": 48,
+          "window": 25,
+          "word": [
+            2,
+            100,
+            5,
+            15,
+            44
+          ]
+        }
+      ],
+      "before": 31,
+      "target": [
+        1,
+        9,
+        4
+      ],
+      "tick": 295490,
+      "value": 48
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            164,
+            207,
+            139,
+            141,
+            171
+          ],
+          "reads": [
+            [
+              87,
+              30
+            ],
+            [
+              19,
+              0
+            ],
+            [
+              21,
+              2
+            ]
+          ],
+          "target": 51,
+          "value": 0,
+          "window": 15,
+          "word": [
+            2,
+            87,
+            19,
+            21,
+            51
+          ]
+        }
+      ],
+      "before": 197,
+      "target": [
+        1,
+        9,
+        11
+      ],
+      "tick": 295460,
+      "value": 0
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            96,
+            79,
+            2,
+            113,
+            5
+          ],
+          "reads": [
+            [
+              79,
+              2
+            ],
+            [
+              113,
+              3
+            ]
+          ],
+          "target": 5,
+          "value": 2,
+          "window": 5,
+          "word": [
+            0,
+            79,
+            2,
+            113,
+            5
+          ]
+        }
+      ],
+      "before": 96,
+      "target": [
+        0,
+        8,
+        5
+      ],
+      "tick": 295480,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            6,
+            17,
+            99,
+            114,
+            129
+          ],
+          "reads": [
+            [
+              17,
+              199
+            ],
+            [
+              114,
+              2
+            ]
+          ],
+          "target": 9,
+          "value": 1,
+          "window": 10,
+          "word": [
+            0,
+            17,
+            99,
+            114,
+            9
+          ]
+        }
+      ],
+      "before": 0,
+      "target": [
+        0,
+        8,
+        9
+      ],
+      "tick": 295487,
+      "value": 1
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            188,
+            127,
+            128,
+            119,
+            50
+          ],
+          "reads": [
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              113
+            ],
+            [
+              119,
+              4
+            ]
+          ],
+          "target": 50,
+          "value": 2,
+          "window": 15,
+          "word": [
+            2,
+            7,
+            8,
+            119,
+            50
+          ]
+        }
+      ],
+      "before": 4,
+      "target": [
+        1,
+        9,
+        10
+      ],
+      "tick": 295470,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            43,
+            200,
+            201,
+            140,
+            131
+          ],
+          "reads": [
+            [
+              80,
+              65
+            ],
+            [
+              81,
+              85
+            ],
+            [
+              20,
+              19
+            ]
+          ],
+          "target": 11,
+          "value": 17,
+          "window": 15,
+          "word": [
+            1,
+            80,
+            81,
+            20,
+            11
+          ]
+        }
+      ],
+      "before": 47,
+      "target": [
+        0,
+        8,
+        11
+      ],
+      "tick": 295469,
+      "value": 17
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            86,
+            176,
+            152,
+            196,
+            10
+          ],
+          "reads": [
+            [
+              56,
+              116
+            ],
+            [
+              32,
+              0
+            ],
+            [
+              76,
+              10
+            ]
+          ],
+          "target": 10,
+          "value": 6,
+          "window": 20,
+          "word": [
+            2,
+            56,
+            32,
+            76,
+            10
+          ]
+        }
+      ],
+      "before": 40,
+      "target": [
+        0,
+        8,
+        10
+      ],
+      "tick": 295477,
+      "value": 6
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            19,
+            211,
+            170,
+            49,
+            89
+          ],
+          "reads": [
+            [
+              91,
+              187
+            ],
+            [
+              50,
+              2
+            ],
+            [
+              49,
+              70
+            ]
+          ],
+          "target": 89,
+          "value": 49,
+          "window": 20,
+          "word": [
+            1,
+            91,
+            50,
+            49,
+            89
+          ]
+        }
+      ],
+      "before": 6,
+      "target": [
+        2,
+        10,
+        9
+      ],
+      "tick": 295487,
+      "value": 49
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            31,
+            187,
+            193,
+            112,
+            238
+          ],
+          "reads": [
+            [
+              67,
+              8
+            ],
+            [
+              73,
+              3
+            ],
+            [
+              112,
+              36
+            ]
+          ],
+          "target": 118,
+          "value": 11,
+          "window": 10,
+          "word": [
+            1,
+            67,
+            73,
+            112,
+            118
+          ]
+        }
+      ],
+      "before": 1,
+      "target": [
+        2,
+        10,
+        38
+      ],
+      "tick": 295483,
+      "value": 11
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            2,
+            166,
+            85,
+            143,
+            173
+          ],
+          "reads": [
+            [
+              46,
+              0
+            ],
+            [
+              85,
+              36
+            ],
+            [
+              23,
+              23
+            ]
+          ],
+          "target": 53,
+          "value": 10,
+          "window": 20,
+          "word": [
+            2,
+            46,
+            85,
+            23,
+            53
+          ]
+        }
+      ],
+      "before": 148,
+      "target": [
+        1,
+        9,
+        13
+      ],
+      "tick": 295480,
+      "value": 10
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            54,
+            57,
+            107,
+            0,
+            208
+          ],
+          "reads": [
+            [
+              57,
+              212
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "target": 88,
+          "value": 0,
+          "window": 20,
+          "word": [
+            0,
+            57,
+            107,
+            0,
+            88
+          ]
+        }
+      ],
+      "before": 111,
+      "target": [
+        2,
+        10,
+        8
+      ],
+      "tick": 295481,
+      "value": 0
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            187,
+            55,
+            134,
+            93
+          ],
+          "reads": [
+            [
+              67,
+              30
+            ],
+            [
+              55,
+              82
+            ],
+            [
+              14,
+              129
+            ]
+          ],
+          "target": 93,
+          "value": 112,
+          "window": 20,
+          "word": [
+            1,
+            67,
+            55,
+            14,
+            93
+          ]
+        }
+      ],
+      "before": 234,
+      "target": [
+        2,
+        10,
+        13
+      ],
+      "tick": 295481,
+      "value": 112
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            170,
+            41,
+            19,
+            104,
+            212
+          ],
+          "reads": [
+            [
+              41,
+              82
+            ],
+            [
+              19,
+              101
+            ],
+            [
+              104,
+              212
+            ]
+          ],
+          "target": 92,
+          "value": 193,
+          "window": 20,
+          "word": [
+            2,
+            41,
+            19,
+            104,
+            92
+          ]
+        }
+      ],
+      "before": 126,
+      "target": [
+        2,
+        10,
+        12
+      ],
+      "tick": 295482,
+      "value": 193
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            36,
+            203,
+            138,
+            16,
+            52
+          ],
+          "reads": [
+            [
+              83,
+              221
+            ],
+            [
+              16,
+              74
+            ]
+          ],
+          "target": 52,
+          "value": 73,
+          "window": 20,
+          "word": [
+            0,
+            83,
+            18,
+            16,
+            52
+          ]
+        }
+      ],
+      "before": 42,
+      "target": [
+        1,
+        9,
+        12
+      ],
+      "tick": 295483,
+      "value": 73
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            157,
+            74,
+            126,
+            144,
+            94
+          ],
+          "reads": [
+            [
+              74,
+              184
+            ],
+            [
+              6,
+              79
+            ],
+            [
+              24,
+              34
+            ]
+          ],
+          "target": 94,
+          "value": 25,
+          "window": 15,
+          "word": [
+            1,
+            74,
+            6,
+            24,
+            94
+          ]
+        }
+      ],
+      "before": 238,
+      "target": [
+        2,
+        10,
+        14
+      ],
+      "tick": 295484,
+      "value": 25
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            157,
+            74,
+            150,
+            2,
+            135
+          ],
+          "reads": [
+            [
+              74,
+              184
+            ],
+            [
+              30,
+              3
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "target": 15,
+          "value": 2,
+          "window": 15,
+          "word": [
+            1,
+            74,
+            30,
+            2,
+            15
+          ]
+        }
+      ],
+      "before": 156,
+      "target": [
+        0,
+        8,
+        15
+      ],
+      "tick": 295490,
+      "value": 2
+    },
+    {
+      "accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            0,
+            16,
+            92,
+            16
+          ],
+          "reads": [
+            [
+              0,
+              1
+            ],
+            [
+              16,
+              2
+            ],
+            [
+              92,
+              193
+            ]
+          ],
+          "target": 16,
+          "value": 3,
+          "window": 0,
+          "word": [
+            1,
+            0,
+            16,
+            92,
+            16
+          ]
+        }
+      ],
+      "before": 2,
+      "target": [
+        0,
+        8,
+        16
+      ],
+      "tick": 295488,
+      "value": 3
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            36,
+            2,
+            30,
+            0,
+            49
+          ],
+          "reads": [
+            [
+              2,
+              16
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "target": 49,
+          "value": 0,
+          "window": 5,
+          "word": [
+            0,
+            2,
+            30,
+            0,
+            49
+          ]
+        }
+      ],
+      "before": 70,
+      "target": [
+        1,
+        9,
+        9
+      ],
+      "tick": 295488,
+      "value": 0
+    },
+    {
+      "accepted": [
+        {
+          "actor": 2,
+          "identity": [
+            2,
+            10
+          ],
+          "kind": "WRITE",
+          "raw": [
+            31,
+            187,
+            193,
+            112,
+            25
+          ],
+          "reads": [
+            [
+              67,
+              5
+            ],
+            [
+              73,
+              3
+            ],
+            [
+              112,
+              21
+            ]
+          ],
+          "target": 25,
+          "value": 8,
+          "window": 10,
+          "word": [
+            1,
+            67,
+            73,
+            112,
+            25
+          ]
+        }
+      ],
+      "before": 44,
+      "target": [
+        0,
+        8,
+        25
+      ],
+      "tick": 295490,
+      "value": 8
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            2,
+            0,
+            73,
+            10,
+            59
+          ],
+          "reads": [
+            [
+              0,
+              1
+            ],
+            [
+              73,
+              3
+            ],
+            [
+              10,
+              6
+            ]
+          ],
+          "target": 59,
+          "value": 4,
+          "window": 10,
+          "word": [
+            2,
+            0,
+            73,
+            10,
+            59
+          ]
+        }
+      ],
+      "before": 18,
+      "target": [
+        1,
+        9,
+        19
+      ],
+      "tick": 295490,
+      "value": 4
+    },
+    {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            169,
+            183,
+            124,
+            171,
+            106
+          ],
+          "reads": [
+            [
+              63,
+              171
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              51,
+              0
+            ]
+          ],
+          "target": 106,
+          "value": 171,
+          "window": 20,
+          "word": [
+            1,
+            63,
+            4,
+            51,
+            106
+          ]
+        }
+      ],
+      "before": 96,
+      "target": [
+        2,
+        10,
+        26
+      ],
+      "tick": 295490,
+      "value": 171
+    }
+  ],
+  "expected_releases": [
+    {
+      "handle": [
+        0,
+        8
+      ],
+      "if_resident_release_tick": 323766,
+      "status": 2
+    },
+    {
+      "handle": [
+        1,
+        9
+      ],
+      "if_resident_release_tick": 331141,
+      "status": 2
+    },
+    {
+      "handle": [
+        2,
+        10
+      ],
+      "if_resident_release_tick": 332091,
+      "status": 3
+    }
+  ],
+  "input_parts": [
+    {
+      "cycle": 5,
+      "end": 53910,
+      "start": 21538
+    }
+  ],
+  "native_calls": 0,
+  "original_tape_sha256": "0e38f9619b72950fb391ac99b4e22483b7f1c25b478dc43cc1fcd1827dec5063",
+  "post_g16_release_opportunity": 4096,
+  "primary_scientific_acceptance": "After actual G16 release, require a new offspring born from ordinary production. Locate an actual effective pending write with two distinct operand addresses rooted in separately and freshly produced exact versions by the two surviving G17 identities, both produced after G16 exits, each locally sensitive under actual words/remaining reads. Require exact jointly contributed version retained at birth AND later actually read by that offspring to make effective output with propagated local sensitivity to each upstream operand. A count >0 is new evidence compared with both audited natural windows (zero), not proof of independent mechanisms or whole trajectory causality. Birth alone, mere joint provision, a same-value write, or numerical similarity does not pass. Report conditional joint use, no actual claim of intervention. If no fresh two-source use, bounded negative; also track prior production role continuity separately, not infer mechanism absence from missing labels.",
+  "sole_producer_version_counts": {
+    "(0, 8)": 25,
+    "(1, 9)": 23,
+    "(2, 10)": 24
+  },
+  "start": 295490,
+  "status": "ZERO_TRANSITION_G18_DISTINCT_WRITER_JOINT_BIRTH_OWN_USE_PREPARED_NOT_AUTHORIZED",
+  "tape_slice_utf8_sha256": "792218cb3c30fec08978d555e0612b96bc116c839386bce9915a2133df32489f"
+}

@@ -1,0 +1,1601 @@
+{
+  "additional_native_calls": 0,
+  "boundary": "Same-tick matching is a strict test of the predeclared realized path, not an exhaustive search of alternative causal routes. Conditional expected values and writes are distinct from actual effective writes and identities.",
+  "counts": {
+    "all_expected_accepted_operands_and_values": 0,
+    "exact_version_chain": 0,
+    "matching_effective_write": 0,
+    "nonroot_nodes": 39,
+    "same_word_and_addresses": 2,
+    "target_post_value_matches_conditional": 0
+  },
+  "first_nonmatching_node": {
+    "actual": 2,
+    "all_expected_accepted_operands_and_values": false,
+    "alternative_accepted": [
+      {
+        "actor": 1,
+        "identity": [
+          1,
+          9
+        ],
+        "kind": "WRITE",
+        "raw": [
+          1,
+          2,
+          57,
+          50,
+          124
+        ],
+        "reads": [
+          [
+            2,
+            29
+          ],
+          [
+            57,
+            3
+          ],
+          [
+            50,
+            3
+          ]
+        ],
+        "target": 4,
+        "value": 2,
+        "window": 25,
+        "word": [
+          1,
+          2,
+          57,
+          50,
+          4
+        ]
+      }
+    ],
+    "alternative_effective": {
+      "accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            2,
+            57,
+            50,
+            124
+          ],
+          "reads": [
+            [
+              2,
+              29
+            ],
+            [
+              57,
+              3
+            ],
+            [
+              50,
+              3
+            ]
+          ],
+          "target": 4,
+          "value": 2,
+          "window": 25,
+          "word": [
+            1,
+            2,
+            57,
+            50,
+            4
+          ]
+        }
+      ],
+      "before": 0,
+      "target": [
+        0,
+        8,
+        4
+      ],
+      "value": 2
+    },
+    "alternative_post_value": 2,
+    "exact_version_chain": false,
+    "matching_effective_write": false,
+    "parents": [
+      [
+        291141,
+        1,
+        9,
+        17,
+        17
+      ]
+    ],
+    "parents_match": true,
+    "predicted": 0,
+    "same_word_and_addresses": true,
+    "target": [
+      0,
+      8,
+      4
+    ],
+    "tick": 291144
+  },
+  "nodes": {
+    "291141:1:9:17:17": {
+      "actual": 5,
+      "alternative": 3,
+      "exact_version_chain": true,
+      "root": true,
+      "target": [
+        1,
+        9,
+        17
+      ],
+      "tick": 291141
+    },
+    "291144:0:8:4:17": {
+      "actual": 2,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            1,
+            2,
+            57,
+            50,
+            124
+          ],
+          "reads": [
+            [
+              2,
+              29
+            ],
+            [
+              57,
+              3
+            ],
+            [
+              50,
+              3
+            ]
+          ],
+          "target": 4,
+          "value": 2,
+          "window": 25,
+          "word": [
+            1,
+            2,
+            57,
+            50,
+            4
+          ]
+        }
+      ],
+      "alternative_effective": {
+        "accepted": [
+          {
+            "actor": 1,
+            "identity": [
+              1,
+              9
+            ],
+            "kind": "WRITE",
+            "raw": [
+              1,
+              2,
+              57,
+              50,
+              124
+            ],
+            "reads": [
+              [
+                2,
+                29
+              ],
+              [
+                57,
+                3
+              ],
+              [
+                50,
+                3
+              ]
+            ],
+            "target": 4,
+            "value": 2,
+            "window": 25,
+            "word": [
+              1,
+              2,
+              57,
+              50,
+              4
+            ]
+          }
+        ],
+        "before": 0,
+        "target": [
+          0,
+          8,
+          4
+        ],
+        "value": 2
+      },
+      "alternative_post_value": 2,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291141,
+          1,
+          9,
+          17,
+          17
+        ]
+      ],
+      "parents_match": true,
+      "predicted": 0,
+      "same_word_and_addresses": true,
+      "target": [
+        0,
+        8,
+        4
+      ],
+      "tick": 291144
+    },
+    "291146:0:8:0:17": {
+      "actual": 2,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 34,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291144,
+          0,
+          8,
+          4,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 0,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        0
+      ],
+      "tick": 291146
+    },
+    "291148:2:9:10:17": {
+      "actual": 39,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [
+        {
+          "actor": 1,
+          "identity": [
+            1,
+            9
+          ],
+          "kind": "WRITE",
+          "raw": [
+            67,
+            11,
+            120,
+            167,
+            90
+          ],
+          "reads": [
+            [
+              11,
+              37
+            ],
+            [
+              0,
+              34
+            ],
+            [
+              47,
+              0
+            ]
+          ],
+          "target": 90,
+          "value": 71,
+          "window": 30,
+          "word": [
+            1,
+            11,
+            0,
+            47,
+            90
+          ]
+        }
+      ],
+      "alternative_effective": {
+        "accepted": [
+          {
+            "actor": 1,
+            "identity": [
+              1,
+              9
+            ],
+            "kind": "WRITE",
+            "raw": [
+              67,
+              11,
+              120,
+              167,
+              90
+            ],
+            "reads": [
+              [
+                11,
+                37
+              ],
+              [
+                0,
+                34
+              ],
+              [
+                47,
+                0
+              ]
+            ],
+            "target": 90,
+            "value": 71,
+            "window": 30,
+            "word": [
+              1,
+              11,
+              0,
+              47,
+              90
+            ]
+          }
+        ],
+        "before": 15,
+        "target": [
+          2,
+          9,
+          10
+        ],
+        "value": 71
+      },
+      "alternative_post_value": 71,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291146,
+          0,
+          8,
+          0,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 37,
+      "same_word_and_addresses": true,
+      "target": [
+        2,
+        9,
+        10
+      ],
+      "tick": 291148
+    },
+    "291159:1:9:24:17": {
+      "actual": 20,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 88,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291141,
+          1,
+          9,
+          17,
+          17
+        ]
+      ],
+      "parents_match": true,
+      "predicted": 22,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        24
+      ],
+      "tick": 291159
+    },
+    "291166:0:8:19:17": {
+      "actual": 46,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 36,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291148,
+          2,
+          9,
+          10,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 44,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        19
+      ],
+      "tick": 291166
+    },
+    "291169:2:9:23:17": {
+      "actual": 39,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 118,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291148,
+          2,
+          9,
+          10,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 37,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        23
+      ],
+      "tick": 291169
+    },
+    "291172:1:9:32:17": {
+      "actual": 46,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 112,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291148,
+          2,
+          9,
+          10,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 44,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        32
+      ],
+      "tick": 291172
+    },
+    "291177:2:9:19:17": {
+      "actual": 44,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 0,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291172,
+          1,
+          9,
+          32,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 42,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        19
+      ],
+      "tick": 291177
+    },
+    "291195:2:9:16:17": {
+      "actual": 9,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 0,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291177,
+          2,
+          9,
+          19,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 11,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        16
+      ],
+      "tick": 291195
+    },
+    "291201:1:9:14:17": {
+      "actual": 14,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 21,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291166,
+          0,
+          8,
+          19,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 12,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        14
+      ],
+      "tick": 291201
+    },
+    "291221:2:9:28:17": {
+      "actual": 9,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 12,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291159,
+          1,
+          9,
+          24,
+          17
+        ],
+        [
+          291201,
+          1,
+          9,
+          14,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 5,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        28
+      ],
+      "tick": 291221
+    },
+    "291224:2:9:25:17": {
+      "actual": 68,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 3,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291195,
+          2,
+          9,
+          16,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 70,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        25
+      ],
+      "tick": 291224
+    },
+    "291229:0:8:20:17": {
+      "actual": 16,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            2,
+            242,
+            2,
+            1,
+            20
+          ],
+          "reads": [
+            [
+              2,
+              13
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "target": 20,
+          "value": 0,
+          "window": 15,
+          "word": [
+            2,
+            2,
+            2,
+            1,
+            20
+          ]
+        }
+      ],
+      "alternative_effective": {
+        "accepted": [
+          {
+            "actor": 0,
+            "identity": [
+              0,
+              8
+            ],
+            "kind": "WRITE",
+            "raw": [
+              2,
+              242,
+              2,
+              1,
+              20
+            ],
+            "reads": [
+              [
+                2,
+                13
+              ],
+              [
+                2,
+                13
+              ],
+              [
+                1,
+                4
+              ]
+            ],
+            "target": 20,
+            "value": 0,
+            "window": 15,
+            "word": [
+              2,
+              2,
+              2,
+              1,
+              20
+            ]
+          }
+        ],
+        "before": 1,
+        "target": [
+          0,
+          8,
+          20
+        ],
+        "value": 0
+      },
+      "alternative_post_value": 0,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291224,
+          2,
+          9,
+          25,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 18,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        20
+      ],
+      "tick": 291229
+    },
+    "291233:2:9:33:17": {
+      "actual": 2,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 20,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291221,
+          2,
+          9,
+          28,
+          17
+        ],
+        [
+          291229,
+          0,
+          8,
+          20,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 0,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        33
+      ],
+      "tick": 291233
+    },
+    "291235:1:9:29:17": {
+      "actual": 3,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 2,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291229,
+          0,
+          8,
+          20,
+          17
+        ],
+        [
+          291233,
+          2,
+          9,
+          33,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 15,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        29
+      ],
+      "tick": 291235
+    },
+    "291246:0:8:26:17": {
+      "actual": 46,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 165,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291221,
+          2,
+          9,
+          28,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 42,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        26
+      ],
+      "tick": 291246
+    },
+    "291257:0:8:0:17": {
+      "actual": 196,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 9,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291169,
+          2,
+          9,
+          23,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 198,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        0
+      ],
+      "tick": 291257
+    },
+    "291268:1:9:37:17": {
+      "actual": 16,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 20,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291246,
+          0,
+          8,
+          26,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 12,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        37
+      ],
+      "tick": 291268
+    },
+    "291272:0:8:39:17": {
+      "actual": 185,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 153,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291257,
+          0,
+          8,
+          0,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 187,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        39
+      ],
+      "tick": 291272
+    },
+    "291289:1:9:2:17": {
+      "actual": 1,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 8,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291235,
+          1,
+          9,
+          29,
+          17
+        ],
+        [
+          291272,
+          0,
+          8,
+          39,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 3,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        2
+      ],
+      "tick": 291289
+    },
+    "291302:1:9:36:17": {
+      "actual": 0,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 0,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291289,
+          1,
+          9,
+          2,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 1,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        36
+      ],
+      "tick": 291302
+    },
+    "291307:2:9:6:17": {
+      "actual": 13,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 1,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291268,
+          1,
+          9,
+          37,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 9,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        6
+      ],
+      "tick": 291307
+    },
+    "291315:1:9:4:17": {
+      "actual": 12,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 32,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291307,
+          2,
+          9,
+          6,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 8,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        4
+      ],
+      "tick": 291315
+    },
+    "291318:1:9:18:17": {
+      "actual": 0,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 86,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291302,
+          1,
+          9,
+          36,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 1,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        18
+      ],
+      "tick": 291318
+    },
+    "291323:1:9:0:17": {
+      "actual": 1,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 57,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291307,
+          2,
+          9,
+          6,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 4,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        0
+      ],
+      "tick": 291323
+    },
+    "291327:2:9:5:17": {
+      "actual": 11,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 82,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291315,
+          1,
+          9,
+          4,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 7,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        5
+      ],
+      "tick": 291327
+    },
+    "291335:1:9:16:17": {
+      "actual": 0,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 0,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291323,
+          1,
+          9,
+          0,
+          17
+        ],
+        [
+          291327,
+          2,
+          9,
+          5,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 3,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        16
+      ],
+      "tick": 291335
+    },
+    "291364:2:9:10:17": {
+      "actual": 7,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 142,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291335,
+          1,
+          9,
+          16,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 10,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        9,
+        10
+      ],
+      "tick": 291364
+    },
+    "291375:0:8:8:17": {
+      "actual": 6,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 0,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291364,
+          2,
+          9,
+          10,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 2,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        8
+      ],
+      "tick": 291375
+    },
+    "291392:0:8:13:17": {
+      "actual": 3,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 10,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291318,
+          1,
+          9,
+          18,
+          17
+        ],
+        [
+          291375,
+          0,
+          8,
+          8,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 0,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        13
+      ],
+      "tick": 291392
+    },
+    "291393:0:8:37:17": {
+      "actual": 0,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 56,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291392,
+          0,
+          8,
+          13,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 15,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        37
+      ],
+      "tick": 291393
+    },
+    "291406:0:8:24:17": {
+      "actual": 29,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 173,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291393,
+          0,
+          8,
+          37,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 14,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        24
+      ],
+      "tick": 291406
+    },
+    "291438:1:9:1:17": {
+      "actual": 16,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 69,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291406,
+          0,
+          8,
+          24,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 6,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        1
+      ],
+      "tick": 291438
+    },
+    "291537:1:9:17:17": {
+      "actual": 10,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 238,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291438,
+          1,
+          9,
+          1,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 2,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        17
+      ],
+      "tick": 291537
+    },
+    "291608:1:9:30:17": {
+      "actual": 233,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 157,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291537,
+          1,
+          9,
+          17,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 241,
+      "same_word_and_addresses": false,
+      "target": [
+        1,
+        9,
+        30
+      ],
+      "tick": 291608
+    },
+    "291622:2:10:15:17": {
+      "actual": 230,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [
+        {
+          "actor": 0,
+          "identity": [
+            0,
+            8
+          ],
+          "kind": "WRITE",
+          "raw": [
+            109,
+            211,
+            114,
+            72,
+            95
+          ],
+          "reads": [
+            [
+              91,
+              36
+            ],
+            [
+              114,
+              10
+            ],
+            [
+              72,
+              164
+            ]
+          ],
+          "target": 95,
+          "value": 46,
+          "window": 10,
+          "word": [
+            1,
+            91,
+            114,
+            72,
+            95
+          ]
+        }
+      ],
+      "alternative_effective": {
+        "accepted": [
+          {
+            "actor": 0,
+            "identity": [
+              0,
+              8
+            ],
+            "kind": "WRITE",
+            "raw": [
+              109,
+              211,
+              114,
+              72,
+              95
+            ],
+            "reads": [
+              [
+                91,
+                36
+              ],
+              [
+                114,
+                10
+              ],
+              [
+                72,
+                164
+              ]
+            ],
+            "target": 95,
+            "value": 46,
+            "window": 10,
+            "word": [
+              1,
+              91,
+              114,
+              72,
+              95
+            ]
+          }
+        ],
+        "before": 4,
+        "target": [
+          2,
+          10,
+          15
+        ],
+        "value": 46
+      },
+      "alternative_post_value": 46,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291608,
+          1,
+          9,
+          30,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 222,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        10,
+        15
+      ],
+      "tick": 291622
+    },
+    "291643:2:10:29:17": {
+      "actual": 0,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 35,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291622,
+          2,
+          10,
+          15,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 43,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        10,
+        29
+      ],
+      "tick": 291643
+    },
+    "291787:2:10:9:17": {
+      "actual": 7,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 0,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291643,
+          2,
+          10,
+          29,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 50,
+      "same_word_and_addresses": false,
+      "target": [
+        2,
+        10,
+        9
+      ],
+      "tick": 291787
+    },
+    "292118:0:8:14:17": {
+      "actual": 34,
+      "all_expected_accepted_operands_and_values": false,
+      "alternative_accepted": [],
+      "alternative_effective": null,
+      "alternative_post_value": 108,
+      "exact_version_chain": false,
+      "matching_effective_write": false,
+      "parents": [
+        [
+          291787,
+          2,
+          10,
+          9,
+          17
+        ]
+      ],
+      "parents_match": false,
+      "predicted": 8,
+      "same_word_and_addresses": false,
+      "target": [
+        0,
+        8,
+        14
+      ],
+      "tick": 292118
+    }
+  },
+  "selected_terminal_node": [
+    292118,
+    0,
+    8,
+    14,
+    17
+  ],
+  "status": "ACTUAL_MATCHED_TRAJECTORY_VS_PREDECLARED_CONDITIONAL_WITNESS"
+}
